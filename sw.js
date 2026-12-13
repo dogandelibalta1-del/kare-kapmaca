@@ -1,4 +1,4 @@
-const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.6";
+const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.7";
 const assets = [
   "./", "regions.js", "regions.css",
   ...Array.from({length:9},(_,i)=>"rivals/"+(i+1)+".webp"),
@@ -6,6 +6,7 @@ const assets = [
   "style.css",
   "manifest.webmanifest",
   "app.js",
+  "results.js", "results.css", "cup.webp",
   "engine.js",
   "ai.js",
   "levels.js",

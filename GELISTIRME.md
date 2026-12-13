@@ -74,3 +74,9 @@ feature/regions dalında regions.js bölge adlarını, rakip portrelerini ve dek
 ## 13 Aralık 2026 • Bölge görselleri
 
 feature/hd-regions dalı. İlk vadinin 800×1600 görseli korundu. 11–100 arasındaki bölgelerde eski atlasın yaklaşık 296×591 piksellik parçaları yerine lands dizinindeki dokuz ayrı 887×1774 WebP kullanılıyor. Açık bölgenin yükleme önceliği yüksek. Büyük Kale maç zemini de yenilendi. Önbellek v2.6. Chromium mobil emülasyonunda ağ kesildikten sonra on bölge gezilerek görsel boyutları ve yüklenmeleri doğrulandı. Çevrimdışı maç ve 28 ekran kontrolü geçti. [Ekran karşılaştırması](docs/regions.jpg). Fiziksel iPhone kontrolü yapılmadı.
+
+## 13 Aralık 2026 • Maç sonu kutlamaları
+
+feature/celebration dalında sonuç kartları results.js ve results.css içine ayrıldı. cup.webp ortak kupa görselidir. Bölge finallerinde bölge adı ve numarası, yeni bölge açıldığında sonraki rakip gösterilir. Galibiyet, beraberlik ve mağlubiyetin tepkileri farklıdır. Haritaya dönüşte yeni düğme vurgulanır. Puanlama ve bot değişmedi. Önbellek v2.7.
+
+Node kural testleri, Chromium çevrimdışı maç ve 28 ekran kontrolü geçti. Örnek maç sonu verileriyle altı senaryo üç ölçüde incelendi. Konfeti taşması giderildi ve yeniden test edildi. Sonraki bölüm, harita ve tekrar akışları kontrol edildi. Gerçek iPhone testi henüz yapılmadı.

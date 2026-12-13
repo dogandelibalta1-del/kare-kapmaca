@@ -1,0 +1,76 @@
+#panel.resultPanel{padding:0;border-color:#ffe17b;max-height:94dvh;box-shadow:0 6px #af601d,0 11px #180f49,0 22px 50px #050822aa;background:linear-gradient(#3a4da3,#1e1858)}
+.resultPanel::backdrop{background:#090831b5;backdrop-filter:blur(5px)}
+.outcome{--size:clamp(78px,16dvh,130px);padding:12px 13px 17px}
+.podium{position:relative;isolation:isolate}
+.podium:before{content:"";position:absolute;inset:-12px -13px 0;z-index:-1;background:radial-gradient(ellipse,#54aeff,transparent 70%)}
+.victory .podium:before{background:radial-gradient(ellipse,#ffda74 0%,#f38a6540 41%,transparent 70%),repeating-conic-gradient(from 7deg,#ffffff0c 0 10deg,transparent 10deg 22deg)}
+.champion{background:linear-gradient(#942fbe,#381779 70%)}
+.outcome .caption{font-size:14px;color:#e6eeff}
+.outcome h3{color:#fff8d6;margin:1px 0 6px;font-size:clamp(24px,4.7dvh,36px);line-height:1.16;text-shadow:0 3px #e87325,0 6px #451269}
+.stage{position:relative;height:var(--size);display:flex;justify-content:center}
+.stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 4px #38134180)}
+.trophy,.reaction{width:var(--size);height:100%;position:relative}
+.trophy{animation:liftCup .65s ease-out both}
+.trophy b{position:absolute;bottom:9%;left:50%;translate:-50%;color:#fff;font-size:14px;text-shadow:0 2px #281869}
+.trophy:after{content:"";position:absolute;top:5%;left:19%;background:white;width:27%;aspect-ratio:1;clip-path:polygon(50% 0,61% 40%,100% 50%,60% 61%,50% 100%,39% 60%,0 50%,40% 40%);animation:gleam 1.9s infinite}
+.reaction span{position:absolute;top:1%;right:-8px;background:white;border-radius:50% 50% 50% 10%;color:#422575;padding:2px 8px;animation:pop .38s .3s backwards}
+.victory .reaction{position:absolute;right:4%;bottom:12%;height:50%;width:calc(var(--size)*.5);animation:sigh .9s ease-out both}
+.defeat .reaction{animation:cheer .48s ease-in-out 3}
+.draw .reaction{animation:puzzled .95s ease-in-out}
+.outcome .reward{display:flex;align-items:center;justify-content:center;gap:6px;margin:-10px 0 6px}
+.outcome .reward svg{width:clamp(33px,6dvh,50px);height:clamp(33px,6dvh,50px);animation:none}
+.outcome .reward span:nth-child(2){scale:1.2;translate:0 -3px}
+.emptyStar{opacity:.55;filter:grayscale(1)}
+.earned{animation:pop .44s calc(.26s + var(--i)*.22s) backwards}
+.scoreline,.actions{display:flex;gap:6px;justify-content:center;align-items:center}
+.scoreline{margin:9px 0 6px}
+.scoreline div{flex:1;display:flex;align-items:center;justify-content:space-around;border-radius:15px;background:linear-gradient(#28c5ff,#1450d3);border:2px solid #a8eaff;text-shadow:0 2px #163583;font-size:14px}
+.scoreline div+div{background:linear-gradient(#ff7467,#d41450);border-color:#ffbbb6}
+.scoreline b{font-size:26px;animation:pop .38s .15s backwards}
+.outcome table{padding:5px 10px;border-spacing:0;font-size:13px}
+.outcome td{padding:2px}
+.outcome th{color:#b8d9ff}
+.outcome th:not(:first-child),.outcome td:not(:first-child){width:24%;text-align:center}
+.outcome tbody tr{animation:enter .32s calc(.1s * var(--i)) backwards}
+.news{display:flex;align-items:center;justify-content:center;gap:9px;margin:9px auto;font-size:14px;color:#fff19d}
+.news img{width:44px;height:44px;animation:pop .48s 1s backwards}
+.unlocked{animation:pop .38s .83s backwards}
+.openLock{position:relative;width:15px;height:11px;border-radius:3px;background:gold;margin-top:5px}
+.openLock:before{content:"";position:absolute;bottom:9px;left:2px;border:3px solid #fff2ac;border-bottom:none;border-radius:8px 8px 0 0;width:6px;height:9px;transform-origin:left bottom;animation:unlock .4s 1.04s both}
+.actions{flex-wrap:wrap;gap:9px}
+.actions button{margin:0;font-size:15px;padding:8px 14px;flex:1;white-space:nowrap}
+.actions .green{flex-basis:100%;order:-1;font-size:19px}
+.newlyOpen{animation:pop .65s,shine .75s,pulse 1.6s .75s infinite}
+@keyframes unlock{to{transform:rotate(-48deg)}}
+@keyframes liftCup{from{opacity:0;transform:translateY(25px) scale(.3) rotate(-15deg)}70%{transform:translateY(-5px) scale(1.09) rotate(5deg)}}
+@keyframes gleam{0%,75%,100%{transform:scale(0)}88%{transform:scale(1) rotate(90deg)}}
+@keyframes sigh{40%{transform:translateY(-6px)}100%{transform:rotate(12deg) translateY(5px);filter:saturate(.64)}}
+@keyframes cheer{50%{transform:translateY(-10px) rotate(-8deg)}}
+@keyframes puzzled{30%{transform:rotate(-12deg)}70%{transform:rotate(12deg)}}
+@media(max-height:610px){
+ .outcome{--size:70px;padding:7px 9px 12px}
+ .outcome td{padding:1px}
+ .news{margin:6px auto;font-size:13px}
+ .news img{width:32px;height:32px}
+ .scoreline b{font-size:21px}
+ .actions button{padding:6px 10px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #panel.resultPanel{width:min(96%,660px)}
+ .outcome{display:grid;grid-template-columns:40% 58%;gap:2%;align-items:center}
+ .actions .green{flex-basis:auto;font-size:14px}
+ .actions button{font-size:12px;padding:7px}
+ .outcome{--size:86px}
+}
+@media(prefers-reduced-motion:reduce){.resultPanel *,.resultPanel *:after,.resultPanel *:before,.newlyOpen{animation:none!important}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.outcome{position:relative;overflow:hidden}
+@media(max-height:500px) and (orientation:landscape){
+ .summary,.podium{min-width:0}
+ .outcome .reward svg{width:28px;height:28px}
+ .outcome td{padding:0}
+ .outcome .actions{gap:5px}
+ .outcome .actions button{padding:6px 3px;font-size:12px}
+ .outcome .news{margin:4px auto}
+ .outcome .scoreline{margin:3px auto}
+}

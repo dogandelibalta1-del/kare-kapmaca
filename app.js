@@ -1,3 +1,4 @@
+import {resultCard} from "./results.js";
 import {rival} from "./regions.js";
 import { preview as matchup } from "./preview.js";
 import * as E from "./engine.js";
@@ -348,6 +349,7 @@ function cancel() {
   worker = null;
   document.querySelectorAll(".fx").forEach((el) => el.remove());
   panel.close();
+  panel.classList.remove("resultPanel");
 }
 function showMap() {
   cancel();
@@ -547,87 +549,27 @@ panel.oncancel = (e) => {
 function finish(stars, old) {
   const final = lv === 99 && stars > 0,
     fresh = unlocked(d) > old;
-  const rows = [
-    ["Puan", (p) => s.score[p]],
-    ["Kare", () => true],
-    ["Altın kare", (b) => b.gold],
-    ["Patlayan bomba", (b) => b.revealed?.type === "bomb"],
-    ["Tetiklenen tuzak", (b) => b.revealed?.type === "trap"],
-  ];
-  const table = rows
-    .map(
-      ([label, fn], j) =>
-        "<tr><td>" +
-        label +
-        "</td>" +
-        [1, 2]
-          .map(
-            (p) =>
-              "<td>" +
-              (j ? s.boxes.filter((b) => b.v === p && fn(b)).length : fn(p)) +
-              "</td>",
-          )
-          .join("") +
-        "</tr>",
-    )
-    .join("");
-  dialog(
-    "<h3>" +
-      (final
-        ? "Büyük Kale senin!"
-        : stars
-          ? "Zafer!"
-          : s.score[1] === s.score[2]
-            ? "Berabere"
-            : rival(lv).name + " kazandı") +
-      "</h3>" +
-      (stars
-        ? '<div class="reward">' +
-          [0, 1, 2]
-            .map((i) =>
-              icon("gold")
-                .replace(
-                  "<svg ",
-                  '<svg style="animation-delay:' +
-                    i * 0.26 +
-                    's" data-star="' +
-                    i +
-                    '" ',
-                )
-                .replace("item-icon", "item-icon " + (i >= stars ? "dim" : "")),
-            )
-            .join("") +
-          "</div>"
-        : "") +
-      (final
-        ? "<p>100 arenanın tamamını kazandın!<br>★ " + total(d) + " / 300</p>"
-        : fresh
-          ? "<p>Bölüm " + (lv + 2) + " açıldı!</p>"
-          : "") +
-      "<table><tr><th></th><th>Sen</th><th>" + rival(lv).name + "</th></tr>" +
-      table +
-      "</table>" +
-      (stars && !final
-        ? '<button class="green" id="next">Sonraki bölüm ›</button><br>'
-        : "") +
-      '<button id="again">Tekrar oyna</button><button id="exit">Harita</button>',
-  );
+  panel.classList.add("resultPanel");
+  dialog(resultCard(s, stars, fresh, total(d)));
   $("again").onclick = () => enter(lv);
-  $("exit").onclick = showMap;
+  $("exit").onclick = () => {
+    showMap();
+    if (fresh) document.querySelector(".here")?.classList.add("newlyOpen");
+  };
   if ($("next")) $("next").onclick = () => { showMap(); selectArena(lv + 1); };
-  sound(stars ? "win" : "loss");
+  sound(stars ? "win" : s.score[1] === s.score[2] ? "box" : "loss");
   if (stars) {
     const celebrate = () =>
-      burst(
-        panel,
+      !matchMedia("(prefers-reduced-motion: reduce)").matches && burst(
+        panel.querySelector(".confetti"),
         panel.clientWidth / 2,
         panel.clientHeight * 0.4,
         "win",
         "",
-        final ? 85 : 40,
+        final ? 70 : (lv+1)%10===0 ? 52 : 32,
       );
     celebrate();
-    for (let i = 0; i < stars; i++) later(() => sound("star"), 260 * i + 180);
+    for (let i = 0; i < stars; i++) later(() => sound("star"), 220 * i + 340);
     if (fresh || final)
       later(() => {
         sound("unlock");
