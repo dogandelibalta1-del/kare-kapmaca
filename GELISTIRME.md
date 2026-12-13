@@ -70,3 +70,7 @@ Node testleri ve Chromium çevrimdışı maç testi geçti. mobile.py sonuç pen
 feature/regions dalında regions.js bölge adlarını, rakip portrelerini ve dekor seçimini yönetiyor. regions.css görünür bölümlere özgü kelebek, yaprak, kum, kristal parıltısı, kar, ateş böceği, köz, bulut, taç yaprak ve altın parıltı efektlerini içeriyor. Hareketi azalt seçeneğinde ortam efektleri kapanır. İlk robot Kıvılcım adını aldı. Diğer portreler rivals dizininde. Her on bölüm aynı rakibi paylaşır. Karakterler bot kararlarını etkilemez. Önbellek v2.5.
 
 İlk yerel yüklemede map.js içindeki hatalı ifade düzeltildi. Node kural testleri ve Chromium mobil emülasyonunda çevrimdışı maç, yeniden başlatma ve 28 ekran kontrolü geçti. Ek çevrimdışı tarayıcı denemesinde test kaydıyla 100 bölüm gezildi. Harita, kart ve skor portreleri eşleşti, 10 farklı karakter yüklendi. İlk ve son bölge incelendi, hareket azaltma denendi. Fiziksel cihazda pil tüketimi ve kare hızı ölçülmedi.
+
+## 13 Aralık 2026 • Bölge görselleri
+
+feature/hd-regions dalı. İlk vadinin 800×1600 görseli korundu. 11–100 arasındaki bölgelerde eski atlasın yaklaşık 296×591 piksellik parçaları yerine lands dizinindeki dokuz ayrı 887×1774 WebP kullanılıyor. Açık bölgenin yükleme önceliği yüksek. Büyük Kale maç zemini de yenilendi. Önbellek v2.6. Chromium mobil emülasyonunda ağ kesildikten sonra on bölge gezilerek görsel boyutları ve yüklenmeleri doğrulandı. Çevrimdışı maç ve 28 ekran kontrolü geçti. [Ekran karşılaştırması](docs/regions.jpg). Fiziksel iPhone kontrolü yapılmadı.

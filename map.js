@@ -56,15 +56,10 @@ export function map(d, enter) {
     }
     path += " L50 0";
     zone.innerHTML =
-      '<div class="land" style="background:' +
-      (r
-        ? "url(realms.webp) " +
-          ((r - 1) % 3) * 50 +
-          "% " +
-          Math.floor((r - 1) / 3) * 50 +
-          "% / 301% 301%"
-        : "url(valley.webp) center/100% 100%") +
-      '"></div><svg class="road" viewBox="0 0 100 980" preserveAspectRatio="none">' +
+      `<img class="land" alt="" src="${r ? 'lands/'+r+'.webp' : 'valley.webp'}"
+       loading="${r===Math.floor(open/10)?'eager':'lazy'}"
+       fetchpriority="${r===Math.floor(open/10)?'high':'low'}" decoding="async">` +
+      '<svg class="road" viewBox="0 0 100 980" preserveAspectRatio="none">' +
       ["#925325", "#ffd783", "#e4994e"]
         .map(
           (c, i) =>

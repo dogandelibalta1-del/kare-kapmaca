@@ -259,7 +259,7 @@ em {
 #gameScreen.final {
   background:
     linear-gradient(#3b166fa8, #260735ad),
-    url(realms.webp) right bottom/300% 300%;
+    url(lands/9.webp) center/cover;
 }
 .final #boardFrame {
   border-color: gold;
@@ -694,3 +694,4 @@ section:last-child .road {
  #matchup .allowances span{font-size:12px}
  #matchup .allowances svg{width:20px}
 }
+.land{pointer-events:none;object-fit:fill}
