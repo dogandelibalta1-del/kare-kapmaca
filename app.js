@@ -1,3 +1,4 @@
+import { preview as matchup } from "./preview.js";
 import * as E from "./engine.js";
 import { choose } from "./ai.js";
 import { names } from "./levels.js";
@@ -351,14 +352,18 @@ function showMap() {
   cancel();
   $("gameScreen").hidden = true;
   $("home").hidden = false;
-  map(d, enter);
+  map(d, selectArena);
 }
-function enter(n) {
+function selectArena(n) {
+  if (!Number.isInteger(n) || n < 0 || n > unlocked(d)) return;
+  matchup(E.make(n), d.stars[n], game => enter(n, game));
+}
+function enter(n, prepared) {
   if (n < 0 || n > unlocked(d)) return;
   cancel();
   $("rules").disabled = false;
   lv = n;
-  s = E.make(n);
+  s = prepared ?? E.make(n);
   preview = lastMove = lastBot = -1;
   lastCaptured = [];
   lastEvent = "";
@@ -605,7 +610,7 @@ function finish(stars, old) {
   );
   $("again").onclick = () => enter(lv);
   $("exit").onclick = showMap;
-  if ($("next")) $("next").onclick = () => enter(lv + 1);
+  if ($("next")) $("next").onclick = () => { showMap(); selectArena(lv + 1); };
   sound(stars ? "win" : "loss");
   if (stars) {
     const celebrate = () =>

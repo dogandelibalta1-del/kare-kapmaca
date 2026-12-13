@@ -1,4 +1,4 @@
-const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.3";
+const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.4";
 const assets = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const assets = [
   "worker.js",
   "save.js",
   "map.js",
+  "preview.js", "rival.webp",
   "art.js",
   "effects.js",
   "valley.webp",

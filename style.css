@@ -650,3 +650,47 @@ section:last-child .road {
 .combo {font-style:normal;font-size:clamp(15px,4.5vw,21px);padding:2px 14px;white-space:nowrap;border-radius:22px;border:2px solid #fff7b0;background:linear-gradient(#9449ed,#5014a7);color:#fff480;text-shadow:0 2px #5d217a;box-shadow:0 3px #32127e,0 0 12px #ffcf4855}
 .combo.rival {background:linear-gradient(#f66365,#b31749);color:white}
 @media (prefers-reduced-motion:reduce){.fx:not(.combo){display:none}.captured,.ink,.sparkle{animation:none}}
+#bCard img{position:absolute;right:5px;top:50%;width:38px;transform:translateY(-51%);filter:drop-shadow(0 2px 1px #64002888)}
+#matchup{padding:18px 15px 22px;border-color:#ffda65;background:radial-gradient(ellipse at top,#657aff,#3037a1 50%,#211960);box-shadow:inset 0 5px #ffffff52,0 5px #b46719,0 11px 0 #170e50,0 25px 40px #08082b88}
+#matchup::backdrop{background:#080f43ad;backdrop-filter:blur(4px)}
+#matchup.milestone{background:radial-gradient(ellipse at top,#b358ff,#5d29a6 48%,#221451)}
+#dismiss{position:absolute;top:6px;right:6px;background:linear-gradient(#ff9385,#ee274c);border-color:#ffd8ae;box-shadow:0 4px #a71d50,inset 0 3px #fff5;font-size:26px;line-height:1;border-radius:50%;width:38px;height:38px;margin:0;padding:0}
+.chapter{color:#daefff;font-size:13px;padding:0 28px}
+#arenaName{font-size:clamp(27px,8vw,36px);line-height:1.12;letter-spacing:-.6px;margin:4px 0;color:#fff7c9;text-shadow:0 3px #f58a33,0 6px #44187a}
+.arenaTitle{font-size:18px;margin-top:6px}
+.best{display:flex;justify-content:center;margin:6px 0 -8px;position:relative;z-index:1}
+.best span{transform:rotate(-14deg);animation:pop .5s backwards}
+.best span:nth-child(2){transform:translateY(-4px) scale(1.23);animation-delay:.09s}
+.best span:last-child{transform:rotate(14deg);animation-delay:.18s}
+.best svg{width:40px;height:40px}
+.best .empty svg{filter:grayscale(1) brightness(.64) drop-shadow(0 2px #150f46)}
+.versus{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(113deg,#162973 49%,#ffa258 49.5%,#ffefa8 50%,#d94e63 50.6%,#822262 90%);border:2px solid #929cff;border-radius:22px;box-shadow:inset 0 4px 10px #0b0d45a6,0 2px #13114f;overflow:hidden}
+.versus>div{display:grid;justify-items:center;align-items:center;gap:7px;padding:12px 0 9px}
+.versus strong{font-size:14px;text-shadow:0 2px 2px #14134c}
+.versus img,.miniature{width:clamp(80px,15dvh,116px);height:clamp(80px,15dvh,116px);filter:drop-shadow(0 4px 2px #15053766)}
+.versus img{scale:1.1}
+.miniature{padding:6px}
+.allowances{display:flex;gap:4px;margin:14px 0 8px}
+.allowances span{flex:1;background:#15145199;padding:7px 0;border-radius:12px;font-size:clamp(12px,3.5vw,14px);box-shadow:inset 0 2px 3px #110c44}
+.allowances svg{margin-right:2px}
+#matchup small{font-size:12px}
+#playArena{width:76%;margin:15px 0 0;border-radius:28px;font-size:23px}
+@media(max-height:560px){
+ #matchup{padding:10px 10px 14px;max-height:95dvh}
+ .best svg{width:30px;height:30px}
+ .allowances{margin:8px 0 4px}
+ #playArena{margin-top:7px;padding:6px}
+ #bCard img{width:29px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #matchup{width:min(94%,620px);padding-left:min(44vw,285px)}
+ #matchup .versus{position:absolute;left:2%;width:44%;top:50%;transform:translateY(-50%)}
+ #matchup .best{margin-bottom:4px}
+}
+@media(prefers-reduced-motion:no-preference){.versus img{animation:floatBot 2.4s ease-in-out infinite alternate}}
+@keyframes floatBot{to{transform:translateY(-4px) rotate(-4deg)}}
+@media(max-height:420px) and (orientation:landscape){
+ #matchup .chapter{padding-inline:18px 38px}
+ #matchup .allowances span{font-size:12px}
+ #matchup .allowances svg{width:20px}
+}

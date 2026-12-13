@@ -58,3 +58,9 @@ Fiziksel iPhone Safari, çentik ve araç çubuğu geçişleri, düşük donanım
 feature/combo-fx dalında oyuncunun aynı turdaki 2, 3, 4, 5 ve 6+ kareleri için artan ses ve kutlama ekledik. Botun serisi ayrı gösterilir. Çift kapanış iki kare sayılır. Sıra değişimi ve yeniden başlatma seriyi sıfırlar. Puanlar ve oyun motoru değişmedi. Altın yıldız ilgili skora uçar, bombada ateş halkası, tuzakta kapan efekti çıkar. Önbellek v2.3 oldu.
 
 Node kural ve seri testleri, Chromium mobil emülasyonunda çevrimdışı maç ve 28 ekran kontrolü geçti. Geçici çift kapanış senaryosunda yıldız, bomba, tuzak, seri bildirimi ve yeniden başlatma temizliği kontrol edildi. Fiziksel iPhone ses ve akıcılık testi açık. Önceki 100 bölüm sürümü ana dala yayınlandı.
+
+## 13 Aralık 2026 • Bölüm öncesi karşılaşma
+
+feature/arena-preview dalı. Harita ve sonraki bölüm düğmesi preview.js kartını açar. Kart gerçek arena şeklini, altın konumlarını, en iyi yıldızları ve hakları gösterir. Oyna aynı maç nesnesini yerleşime taşır. Tekrar oynama doğrudan yeni kurulumla başlar. rival.webp karşılaşmada ve skorda kullanılan özgün robot görselidir. Önbellek v2.4.
+
+Node testleri ve Chromium çevrimdışı maç testi geçti. mobile.py sonuç penceresini artık kimliğiyle seçiyor. 28 oyun ekranı ölçümü geçti. Ek tarayıcı denemesinde tüm bölümler açık ve ikişer yıldızlı kayıtla 100 kartın hücre sayısı, yıldız görünümü ve altın konumları karşılaştırıldı. İlk ve son kart mobil ölçülerde incelendi. Fiziksel iPhone denemesi bekliyor.

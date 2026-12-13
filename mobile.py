@@ -15,6 +15,12 @@ with sync_playwright() as p:
     assert page.locator('.node:disabled').count()==99
     def tap(q):page.locator(q).tap()
     tap('#focus')
+    assert page.locator('#matchup').is_visible()
+    tap('#dismiss')
+    assert not page.locator('#matchup').is_visible()
+    tap('#focus')
+    assert page.locator('.miniature rect').count()==9
+    tap('#playArena')
     tap('#skip')
     def layout():
         for w,h in [(320,480),(320,568),(375,667),(390,740),(430,932),(844,390),(568,320)]:
@@ -43,7 +49,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(370)
     for _ in range(24):
         page.wait_for_function("""()=>document.querySelector('#panel').open||document.querySelector('#status').textContent==='Sıra sende'""",timeout=25000)
-        if page.locator('dialog').is_visible():break
+        if page.locator('#panel').is_visible():break
         page.wait_for_timeout(360)
         pt=page.evaluate("""()=>{const l=document.querySelector('#board line[stroke-dasharray]'),p=new DOMPoint((l.x1.baseVal.value+l.x2.baseVal.value)/2,(l.y1.baseVal.value+l.y2.baseVal.value)/2).matrixTransform(l.getScreenCTM());return [p.x,p.y]}""")
         page.touchscreen.tap(*pt)
@@ -54,6 +60,8 @@ with sync_playwright() as p:
     page.evaluate("localStorage['kk-arena-v2']=JSON.stringify({taught:true,stars:Array(99).fill(2)})")
     page.reload()
     tap('#focus')
+    tap('#playArena')
+    assert page.locator('#board .sparkle').count()==6
     assert 'Büyük Kale' in page.locator('#level').inner_text()
     layout()
     tap('#auto')

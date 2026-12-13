@@ -1,6 +1,6 @@
 import { icon } from "./art.js";
 import { total, unlocked } from "./save.js";
-const regions = [
+export const regions = [
   "Başlangıç Vadisi",
   "Yeşil Orman",
   "Altın Çöl",
