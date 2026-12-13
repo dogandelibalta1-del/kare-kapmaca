@@ -1,7 +1,8 @@
-const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.10";
+const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.11";
 const assets = [
   "./", "regions.js", "regions.css",
   ...Array.from({length:9},(_,i)=>"rivals/"+(i+1)+".webp"),
+  ...Array.from({length:9},(_,i)=>"frames/"+(i+1)+".webp"),
   "index.html",
   "style.css",
   "manifest.webmanifest",

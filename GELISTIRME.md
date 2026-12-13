@@ -96,3 +96,9 @@ Node testleri, Chromium mobil emülasyonunda çevrimdışı tam maç ve 28 ekran
 ## 13 Aralık 2026 • Fındık
 
 feature/findik dalında açılış ve ilk 10 bölümün robotu yerine yeşil fularlı sincap Fındık eklendi. rivals/findik.webp önbellek v2.10 içinde. Node kural testleri geçti. Chromium mobil emülasyonunda çevrimdışı açılış ve 1–11. bölümlerin harita, önizleme, skor ve sonuç karakterleri kontrol edildi. Kurnaz 11. bölümde devralıyor.
+
+## 13 Aralık 2026 • Bölgelere özel oyun masaları
+
+feature/realm-tables dalı. 11–100 için dokuz ayrı WebP çerçevesi frames dizininde. valley.js ve valley.css bölgeye göre zemin, karo, metal kenar, düğme ve çizgi kılavuz renklerini seçer. Çerçeve dokuz dilime ayrılarak ölçeklenir. Büyük tahtalarda kenar kalınlığı azalır. İlk vadi korunur. Önbellek v2.11.
+
+Node kural testleri ve Chromium mobil emülasyonunda çevrimdışı tam maç, sürükleme, dokunma, yeniden başlatma ve 28 ekran ölçümü geçti. Ek kontrol 320×568 boyutunda açılıştan sonra 100 bölümde tüm kenar orta noktalarının doğru kenarı seçtiğini ve çerçevenin dokunmayı engellemediğini doğruladı. Dokuz final ekranı çevrimdışı incelendi. [Masa karşılaştırması](docs/boards.webp). Fiziksel cihaz testi yapılmadı.
