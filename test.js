@@ -245,3 +245,23 @@ assert.equal(available(collection(vault),day+30),false);
 assert.equal(claim(vault,day+30),null);
 assert.throws(()=>claim({getItem:()=>null,setItem:()=>{throw Error("quota")}}));
 console.log("PASS daily rewards, skipped days, clock rollback, completion and frame persistence");
+
+import {missions,advance,completed} from "./missions.js";
+const questData=load(null);
+const questRound={level:0,score:[0,3,3],boxes:[
+  {v:1,gold:true,revealed:{type:"bomb"}},{v:2,gold:true,revealed:{type:"trap"}},
+  {v:2,revealed:{type:"bomb"}},{v:2,revealed:{type:"bomb"}}]};
+record(questData,questRound);
+assert.deepEqual(questData.missions.values,[0,1,2]);
+record(questData,{...questRound,score:[0,0,1]});
+assert.deepEqual(questData.missions.values,[0,2,2]);
+for(let i=0;i<5;i++)record(questData,{...questRound,score:[0,4,1]});
+assert.equal(questData.missions.medals,1);
+assert.equal(completed(questData.missions),3);
+save(questData,store);
+assert.deepEqual(load(store).missions,questData.missions);
+const tomorrow=questData.missions.day+1;
+assert.deepEqual(missions(questData.missions,tomorrow),{day:tomorrow,values:[0,0,0],medals:1});
+assert.equal(advance(questData.missions,[3,5,2],tomorrow).medals,2);
+assert.deepEqual(missions({day:tomorrow,values:[-3,null,"2"]},tomorrow).values,[0,0,0]);
+console.log("PASS daily missions, attribution, caps, persistence, midnight reset and medals");

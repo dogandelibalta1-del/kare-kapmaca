@@ -2,7 +2,7 @@ import {prizes,collection,available,claim} from './rewards.js';
 import {portrait} from './profile.js';
 import {sound} from './effects.js';
 
-export function setupDaily(d,storage,persist,refresh){
+export function setupDaily(d,storage,persist,refresh,refreshMissions){
   const button=document.querySelector('#daily'), panel=document.querySelector('#calendar');
   const chest='<img src="chest.svg" alt="">';
   function update(){
@@ -49,10 +49,11 @@ export function setupDaily(d,storage,persist,refresh){
     clearTimeout(timer);
     if(document.hidden)return;
     const now=new Date();
-    timer=setTimeout(()=>{update();schedule()},new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+100);
+    timer=setTimeout(()=>{refreshMissions();update();schedule()},new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)-now+100);
   }
   document.addEventListener("visibilitychange",()=>{
     if(!document.hidden) {
+      refreshMissions();
       const ready=available(collection(storage));
       if(ready!==button.classList.contains('ready'))update();
     }

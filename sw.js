@@ -1,6 +1,6 @@
-const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.14";
+const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.15";
 const assets = [
-  "./", "daily.css", "daily.js", "rewards.js", "chest.svg", "mascot.css", "mascot.js", "regions.js", "regions.css",
+  "./", "missions.js", "missions.css", "daily.css", "daily.js", "rewards.js", "chest.svg", "mascot.css", "mascot.js", "regions.js", "regions.css",
   ...Array.from({length:9},(_,i)=>"rivals/"+(i+1)+".webp"),
   ...Array.from({length:9},(_,i)=>"frames/"+(i+1)+".webp"),
   "index.html",

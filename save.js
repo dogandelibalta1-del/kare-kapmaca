@@ -1,3 +1,4 @@
+import {missions,advance} from "./missions.js";
 import {collection} from "./rewards.js";
 const key = "kk-arena-v2";
 export function load(storage) {
@@ -18,6 +19,7 @@ export function load(storage) {
     Number.isSafeInteger(data[k]) && data[k] > 0 ? data[k] : 0;
   return {
     stars,
+    missions: missions(data.missions),
     sound: data.sound !== false,
     music: data.music === true,
     haptic: data.haptic === true,
@@ -72,12 +74,14 @@ export function record(d, s) {
   d.run = diff > 0 ? d.run + 1 : 0;
   d.bestRun = Math.max(d.bestRun, d.run);
   d.bestTurn = Math.max(d.bestTurn, s.bestTurn || 0);
+  const goldBefore=d.goldBoxes, bombsBefore=d.bombs;
   for (const box of s.boxes) {
     if (box.v === 1 && box.gold) d.goldBoxes++;
     if (box.v !== 2) continue;
     if (box.revealed?.type === "bomb") d.bombs++;
     if (box.revealed?.type === "trap") d.traps++;
   }
+  d.missions=advance(d.missions,[+(diff>0),d.goldBoxes-goldBefore,d.bombs-bombsBefore]);
   d.games++;
   d.boxes += count;
   d.wins += +(diff > 0);

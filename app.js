@@ -1,4 +1,5 @@
 import {mood, react} from "./mascot.js";
+import {setupMissions,completed} from "./missions.js";
 import {setupDaily} from "./daily.js";
 import {setupProfile} from "./profile.js";
 import {valleyPaint, bevel, dressTable} from "./valley.js";
@@ -330,7 +331,8 @@ function persist() {
   $("warning").hidden = save(d, storage);
 }
 audio(d);
-setupDaily(d, storage, persist, setupProfile(d, persist, storage));
+const refreshMissions=setupMissions(d);
+setupDaily(d, storage, persist, setupProfile(d, persist, storage), refreshMissions);
 function later(fn, ms) {
   const epoch = token;
   const id = setTimeout(() => {
@@ -357,6 +359,7 @@ function cancel() {
   panel.classList.remove("resultPanel");
 }
 function showMap() {
+  refreshMissions();
   cancel();
   $("gameScreen").hidden = true;
   $("home").hidden = false;
@@ -466,6 +469,7 @@ function move(id, who) {
   board();
   const combo = chain(streak, r.captured.length, r.stop);
   if (who === 1) s.bestTurn = Math.max(s.bestTurn || 0, combo.count);
+  const previousMedals=d.missions.medals;
   const old = unlocked(d),
     stars = s.done ? record(d, s) : 0;
   if (s.done) {
@@ -542,7 +546,7 @@ function move(id, who) {
       if (hits.some(b => b.gold)) later(pulse, 395);
       else pulse();
     }
-    if (s.done) later(() => finish(stars, old), 760);
+    if (s.done) later(() => finish(stars, old, d.missions.medals>previousMedals), 760);
     else if (s.turn === 2) later(bot, hits.length ? 620 : 260);
     else later(() => (busy = false), hits.length ? 310 : 0);
   }, 185);
@@ -555,11 +559,14 @@ function dialog(html) {
 panel.oncancel = (e) => {
   if (s?.done && !$("gameScreen").hidden) e.preventDefault();
 };
-function finish(stars, old) {
+function finish(stars, old, earnedMedal) {
   const final = lv === 99 && stars > 0,
     fresh = unlocked(d) > old;
   panel.classList.add("resultPanel");
   dialog(resultCard(s, stars, fresh, total(d)));
+  const caption=panel.querySelector(".caption");
+  if(earnedMedal) caption.textContent="Günlük madalya kazandın!";
+  else if((lv+1)%10!==0) caption.textContent+=" · Görevler "+completed(d.missions)+"/3";
   $("again").onclick = () => enter(lv);
   $("exit").onclick = () => {
     showMap();

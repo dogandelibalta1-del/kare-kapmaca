@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="profile.css">
   <link rel="stylesheet" href="mascot.css">
   <link rel="stylesheet" href="daily.css">
+  <link rel="stylesheet" href="missions.css">
 </head>
   <body>
     <div id="intro" role="button" tabindex="0" aria-label="Kare Kapmaca açılışını geç">
@@ -40,6 +41,13 @@
         <button class="round" id="prefs" aria-label="Ayarlar"></button>
       </header>
       <button id="daily" aria-label="Günlük ödüller"><img src="chest.svg" alt=""></button>
+      <button id="tasks" aria-label="Günlük görevler"><svg viewBox="0 0 60 64" aria-hidden="true">
+        <rect x="5" y="6" width="50" height="54" rx="9" fill="#b45616" stroke="#773544" stroke-width="3"/>
+        <rect x="5" y="4" width="50" height="53" rx="9" fill="#ffbf23" stroke="#fff599" stroke-width="3"/>
+        <rect x="10" y="10" width="40" height="42" rx="5" fill="#fff4ce"/>
+        <rect x="19" y="2" width="22" height="11" rx="4" fill="#368bff" stroke="#2045a4" stroke-width="2"/>
+        <path d="M15 23l4 4 6-9M15 37l4 4 6-9" stroke="#29b04e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M31 24H44M31 38H44" stroke="#bc6d37" stroke-width="4" stroke-linecap="round"/></svg><b></b></button>
       <button id="focus"></button>
     </main>
     <main hidden id="gameScreen" class="valley">
@@ -91,6 +99,7 @@
       </footer>
     </main>
     <dialog id="matchup" aria-labelledby="arenaName"></dialog>
+    <dialog id="missions" aria-label="Günlük görevler"></dialog>
     <dialog id="calendar" aria-label="Günlük ödüller"></dialog>
     <dialog id="career" aria-label="Oyuncu profili"></dialog>
     <dialog id="panel"></dialog>
