@@ -80,3 +80,9 @@ feature/hd-regions dalı. İlk vadinin 800×1600 görseli korundu. 11–100 aras
 feature/celebration dalında sonuç kartları results.js ve results.css içine ayrıldı. cup.webp ortak kupa görselidir. Bölge finallerinde bölge adı ve numarası, yeni bölge açıldığında sonraki rakip gösterilir. Galibiyet, beraberlik ve mağlubiyetin tepkileri farklıdır. Haritaya dönüşte yeni düğme vurgulanır. Puanlama ve bot değişmedi. Önbellek v2.7.
 
 Node kural testleri, Chromium çevrimdışı maç ve 28 ekran kontrolü geçti. Örnek maç sonu verileriyle altı senaryo üç ölçüde incelendi. Konfeti taşması giderildi ve yeniden test edildi. Sonraki bölüm, harita ve tekrar akışları kontrol edildi. Gerçek iPhone testi henüz yapılmadı.
+
+## 13 Aralık 2026 • Açılış ve logo
+
+feature/intro dalında açılış ve ana harita ortak logo.webp kullanıyor. Kıvılcım ile Kurnaz eşliğinde karenin kapanması ve yıldız görseli yaklaşık 1,72 saniye sürer. Dokunma, Enter veya boşluk açılışı geçer. Hareketi azalt tercihi etkinse animasyon atlanır. Haritaya her dönüşte tekrarlanmaz. Önbellek v2.8.
+
+Chromium emülasyonunda otomatik geçiş, çevrimdışı açılış, üç ekran boyutunda dokunarak geçiş, hareketi azalt ve 20 tamamlanmış bölüm kaydından 21. bölüme odaklanma kontrol edildi. Node kural testleri, tam maç ve 28 ekran kontrolü geçti. Fiziksel iPhone testi yapılmadı. [Açılış görüntüsü](docs/intro.webp)

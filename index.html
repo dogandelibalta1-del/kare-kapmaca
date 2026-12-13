@@ -8,6 +8,7 @@
     />
     <meta name="theme-color" content="#183472" />
     <title>Kare Kapmaca</title>
+    <link rel="preload" href="logo.webp" as="image" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icon.png" />
     <link rel="stylesheet" href="style.css" />
@@ -15,11 +16,23 @@
     <link rel="stylesheet" href="results.css">
 </head>
   <body>
-    <main id="home">
+    <div id="intro" role="button" tabindex="0" aria-label="Kare Kapmaca açılışını geç">
+      <div class="introArt">
+        <div class="duo"><img src="rival.webp" alt=""><img src="rivals/1.webp" alt=""></div>
+        <img class="brand" fetchpriority="high" src="logo.webp" alt="Kare Kapmaca">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M12 12H88V88H12Z" stroke="#ffffff40" stroke-width="7" fill="none"/>
+          <path class="trace" d="M12 12H88V88H12Z" stroke="#69ecff" stroke-width="7" fill="none"/>
+          <g fill="white"><circle cx="12" cy="12" r="9"/><circle cx="88" cy="12" r="9"/><circle cx="88" cy="88" r="9"/><circle cx="12" cy="88" r="9"/></g>
+          <path class="bonus" fill="#ffdd34" stroke="#fff69d" stroke-width="3" d="M50 23L58 40 77 43 63 56 67 75 50 66 33 75 37 56 23 43 42 40Z"/>
+        </svg>
+      </div>
+    </div>
+    <main id="home" inert>
       <div id="scroll"><div id="world"></div></div>
       <header>
         <b id="total"></b>
-        <h1>KARE<br /><em>KAPMACA</em></h1>
+        <h1><img src="logo.webp" alt="Kare Kapmaca"></h1>
         <button class="round" id="prefs" aria-label="Ayarlar"></button>
       </header>
       <button id="focus"></button>

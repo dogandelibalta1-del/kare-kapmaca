@@ -205,32 +205,8 @@ header {
 header button {
   pointer-events: auto;
 }
-h1 {
-  font-size: clamp(24px, 7.8vw, 36px);
-  font-weight: 1000;
-  line-height: 0.92;
-  letter-spacing: -1px;
-  margin: 0;
-  position: relative;
-  left: -12px;
-  transform: rotate(-4deg);
-  color: #fffef3;
-  -webkit-text-stroke: 4px #202470;
-  paint-order: stroke fill;
-  text-shadow:
-    0 4px #2374c8,
-    0 7px #202470,
-    0 9px 5px #13165088;
-  animation: pop 0.65s;
-}
-em {
-  font-size: 0.88em;
-  font-style: normal;
-  color: #ffe446;
-  text-shadow:
-    0 3px #fa812a,
-    0 6px #572469;
-}
+h1 {margin:0;position:relative;left:-12px}
+h1 img{display:block;width:clamp(108px,32vw,135px);filter:drop-shadow(0 3px 2px #1c1b6077)}
 #total {
   background: #222863;
   padding: 4px 10px 4px 3px;
@@ -695,3 +671,34 @@ section:last-child .road {
  #matchup .allowances svg{width:20px}
 }
 .land{pointer-events:none;object-fit:fill}
+#intro{
+  position:fixed;inset:0;z-index:30;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 40%,#34bbfa,#2452cd 60%,#181454);
+  isolation:isolate;overflow:hidden;touch-action:manipulation;cursor:pointer;
+}
+#intro:before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(#1642b013,#2161e14f 45%,#181359d1),url(lands/7.webp) center/cover;
+  width:min(100%,620px);margin:auto;
+  mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+}
+#intro:after{
+  content:"";position:absolute;inset:-100%;z-index:-1;
+  background:repeating-conic-gradient(#fff2 0 8deg,transparent 8deg 20deg);
+  mask-image:radial-gradient(circle,black,transparent 28%);
+  animation:rays 12s linear infinite;
+}
+.introArt{width:min(90vw,65dvh,490px);position:relative;text-align:center}
+.brand{display:block;width:100%;filter:drop-shadow(0 10px 6px #180d6066);animation:pop .48s both}
+.duo{display:flex;justify-content:space-between;margin:0 6% -16%}
+.duo img{width:37%;object-fit:contain;filter:drop-shadow(0 4px 4px #19175977);animation:pop .45s .12s backwards;rotate:12deg}
+.duo img:first-child{scale:-1 1;rotate:-12deg}
+.introArt svg{display:block;width:14%;margin:10% auto 0;filter:drop-shadow(0 3px 3px #16125e)}
+.trace{stroke-dasharray:304;animation:connect .82s .16s ease-out backwards}
+.bonus{transform-origin:center;animation:pop .32s .94s backwards}
+#intro.leaving{animation:depart .27s ease-in both;pointer-events:none}
+@keyframes connect{from{stroke-dashoffset:304}to{stroke-dashoffset:0}}
+@keyframes depart{to{transform:scale(1.07);opacity:0}}
+@keyframes rays{to{transform:rotate(90deg)}}
+@media(max-width:620px){#intro:before{mask-image:none}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}

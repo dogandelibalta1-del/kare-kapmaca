@@ -724,6 +724,28 @@ function lesson(i) {
   };
 }
 showMap();
+function welcome() {
+  const intro = $("intro");
+  let timer;
+  function dismiss() {
+    clearTimeout(timer);
+    intro.remove();
+    $("home").inert = false;
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return dismiss();
+  intro.onclick = dismiss;
+  intro.onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      dismiss();
+    }
+  };
+  timer = setTimeout(() => {
+    intro.classList.add("leaving");
+    timer = setTimeout(dismiss, 270);
+  }, 1450);
+}
+welcome();
 if ("serviceWorker" in navigator)
   navigator.serviceWorker.register("./sw.js").catch(() => {
     $("warning").textContent = "Çevrimdışı yükleme başarısız.";
