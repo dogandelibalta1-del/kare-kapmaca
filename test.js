@@ -175,3 +175,12 @@ assert.deepEqual(load(store), d);
 console.log(
   "PASS: geometry, 100 games, 10000 deployments, scoring, visibility, progression and migration",
 );
+
+import { chain } from "./effects.js";
+assert.equal(chain(0,2,false).title,"Harika!");
+assert.equal(chain(2,2,false).next,4);
+assert.equal(chain(4,1,false).title,"Efsane!");
+assert.equal(chain(5,2,false).title,"Karelerin Kralı!");
+assert.equal(chain(4,0,false).next,0);
+assert.equal(chain(4,2,true).next,0);
+console.log("PASS: streak milestones, double capture, turnover and hazard reset");

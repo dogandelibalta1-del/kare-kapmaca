@@ -52,3 +52,9 @@ Ortalama 107,08 hamle, 4,43 bomba ve 2,93 tuzak tetiklenmesi ölçüldü. En uzu
 İlk bölümde fırsatçı strateji 6/40, güvenli strateji 12/40, eşit arama 8/20 kazandı. Son bölümde aynı sayılar 0/40, 2/40 ve 11/20. Yeni oyuncu için zorluk riski var. Eşit aramada bölüm başına 20 maç kesin denge yargısı için az. Gerçek oyuncularla ilk üç bölüm ve 99–100 maç süresi ölçülmeli. Hak tablosu ve bot seviyesi korunmalı.
 
 Fiziksel iPhone Safari, çentik ve araç çubuğu geçişleri, düşük donanımda FPS, ses kesintileri, yüklü PWA yükseltmesi ve gerçek final galibiyet kutlaması henüz doğrulanmadı. Yayından önce bu kontroller ve resimlerin farklı ekran yoğunluklarında görsel değerlendirmesi yapılmalı. Ana dal ve canlı yayın değiştirilmedi.
+
+## 13 Aralık 2026 • Seri ve hamle efektleri
+
+feature/combo-fx dalında oyuncunun aynı turdaki 2, 3, 4, 5 ve 6+ kareleri için artan ses ve kutlama ekledik. Botun serisi ayrı gösterilir. Çift kapanış iki kare sayılır. Sıra değişimi ve yeniden başlatma seriyi sıfırlar. Puanlar ve oyun motoru değişmedi. Altın yıldız ilgili skora uçar, bombada ateş halkası, tuzakta kapan efekti çıkar. Önbellek v2.3 oldu.
+
+Node kural ve seri testleri, Chromium mobil emülasyonunda çevrimdışı maç ve 28 ekran kontrolü geçti. Geçici çift kapanış senaryosunda yıldız, bomba, tuzak, seri bildirimi ve yeniden başlatma temizliği kontrol edildi. Fiziksel iPhone ses ve akıcılık testi açık. Önceki 100 bölüm sürümü ana dala yayınlandı.

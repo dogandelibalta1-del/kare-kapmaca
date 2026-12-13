@@ -146,3 +146,50 @@ export function burst(parent, x, y, type, label = "", count = 15) {
       890,
     );
 }
+
+// Count boxes within one uninterrupted turn, independent of points.
+export function chain(previous, taken, stopped) {
+  const count = taken ? previous + taken : 0;
+  const names = ["", "", "Harika!", "Muhteşem!", "İnanılmaz!", "Efsane!", "Karelerin Kralı!"];
+  return { count, next: stopped ? 0 : count, title: names[Math.min(count, 6)] };
+}
+
+export function flourish(count) {
+  if (!settings.sound || !ctx) return;
+  const root = [392, 440, 523, 587, 659, 784][Math.min(count, 6) - 1];
+  [1, 1.25, 1.5, 2].slice(0, count >= 5 ? 4 : 3).forEach((ratio, i) =>
+    note(root * ratio, ctx.currentTime + .055 * i, .26, .064));
+}
+
+export function accent(parent, x, y, type, target, art) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function layer(kind, html, frames, duration) {
+    const el = document.createElement("div");
+    el.className = "fx " + kind;
+    el.setAttribute("aria-hidden", "true");
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    el.innerHTML = html;
+    parent.append(el);
+    el.animate(frames, {duration, easing:"ease-out"}).onfinish = () => el.remove();
+  }
+  if (type === "gold") {
+    const dest = target.getBoundingClientRect(), base = parent.getBoundingClientRect();
+    const dx = dest.left + dest.width / 2 - base.left - x;
+    const dy = dest.top + dest.height / 2 - base.top - y;
+    layer("flying", art, [
+      {transform:"scale(.6)"},
+      {transform:"scale(1.3) rotate(-18deg)", offset:.21},
+      {transform:`translate(${dx*.42}px,${dy*.68}px) rotate(14deg)`, offset:.63},
+      {transform:`translate(${dx}px,${dy}px) scale(.38) rotate(72deg)`, opacity:.2}
+    ], 450);
+  } else if (type === "bomb") {
+    layer("blast", "", [{transform:"scale(.1)"},{transform:"scale(1)",opacity:1},{transform:"scale(1.65)",opacity:0}], 350);
+  } else if (type === "trap") {
+    for (const side of [-1,1]) layer("jaw", art, [
+      {transform:`translateY(${side*34}px) rotate(${side<0?180:0}deg)`},
+      {transform:`translateY(${side*6}px) rotate(${side<0?180:0}deg)`,offset:.4},
+      {transform:`translateY(${side*10}px) rotate(${side<0?180:0}deg)`,opacity:0}
+    ], 470);
+  }
+}

@@ -1,4 +1,4 @@
-const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.2";
+const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.3";
 const assets = [
   "./",
   "index.html",
@@ -21,7 +21,7 @@ const assets = [
   "nunito-latin-ext-900-normal.woff2",
 ];
 self.oninstall = (e) =>
-  e.waitUntil(caches.open(cacheName).then((c) => c.addAll(assets)));
+  e.waitUntil(caches.open(cacheName).then((c) => c.addAll(assets.map(url => new Request(url, {cache:"reload"})))));
 self.onactivate = (e) =>
   e.waitUntil(
     (async () => {

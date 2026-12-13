@@ -643,3 +643,10 @@ section:last-child .road {
     right: 2px;
   }
 }
+.flying svg,.jaw svg {width:36px;height:36px;display:block}
+.flying {filter:drop-shadow(0 0 7px gold);z-index:7}
+.jaw {filter:drop-shadow(0 0 6px #ce4dff)}
+.blast {width:72px;height:72px;border-radius:50%;border:3px solid #ffdc67;background:radial-gradient(#fffbdc,#ffd333 22%,#ff5a19 48%,transparent 70%);box-shadow:0 0 14px #ff6324}
+.combo {font-style:normal;font-size:clamp(15px,4.5vw,21px);padding:2px 14px;white-space:nowrap;border-radius:22px;border:2px solid #fff7b0;background:linear-gradient(#9449ed,#5014a7);color:#fff480;text-shadow:0 2px #5d217a;box-shadow:0 3px #32127e,0 0 12px #ffcf4855}
+.combo.rival {background:linear-gradient(#f66365,#b31749);color:white}
+@media (prefers-reduced-motion:reduce){.fx:not(.combo){display:none}.captured,.ink,.sparkle{animation:none}}

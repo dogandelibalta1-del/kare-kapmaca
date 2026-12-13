@@ -4,7 +4,7 @@ import { names } from "./levels.js";
 import { load, save, total, record, unlocked } from "./save.js";
 import { map } from "./map.js";
 import { icons, icon } from "./art.js";
-import { sound, audio, tune, burst } from "./effects.js";
+import { sound, audio, tune, burst, chain, flourish, accent } from "./effects.js";
 const $ = (id) => document.getElementById(id),
   svg = $("board"),
   step = 42,
@@ -334,7 +334,9 @@ function later(fn, ms) {
   }, ms);
   pending.add(id);
 }
+let streak = 0;
 function cancel() {
+  streak = 0;
   token++;
   pointer = null;
   busy = false;
@@ -465,6 +467,30 @@ function move(id, who) {
     lastEvent = messages.join(" / ") + (r.stop ? " • Sıra değişti" : "");
     lastCaptured = r.captured;
     render(!hits.length);
+    const combo = chain(streak, hits.length, r.stop);
+    streak = combo.next;
+    const target = $(who === 1 ? "pScore" : "bScore");
+    const screen = $("gameScreen");
+    const base = screen.getBoundingClientRect();
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (combo.title) {
+      screen.querySelector(".combo")?.remove();
+      const badge = document.createElement("div");
+      const anchor = $("status").getBoundingClientRect();
+      badge.className = "fx combo" + (who === 2 ? " rival" : "");
+      badge.textContent = (who === 1 ? combo.title : "Bot serisi") + " · " + combo.count + " kare";
+      badge.style.left = (anchor.left + anchor.width / 2 - base.left) + "px";
+      badge.style.top = (anchor.top + anchor.height / 2 - base.top) + "px";
+      screen.append(badge);
+      badge.animate(reduced ? [{opacity:1},{opacity:1}] : [
+        {transform:"scale(.5)",opacity:0},
+        {transform:"scale(1.09)",offset:.17},
+        {transform:"scale(1)",offset:.32},
+        {transform:"scale(1)",offset:.85},
+        {transform:"translateY(-7px)",opacity:0}
+      ], 680).onfinish = () => badge.remove();
+      if (who === 1 && !r.stop) flourish(combo.count);
+    }
     for (const b of hits) {
       const type = b.revealed?.type || (b.gold ? "gold" : "box");
       const p = new DOMPoint(
@@ -472,10 +498,12 @@ function move(id, who) {
         pad + (b.y + 0.5) * step,
       ).matrixTransform(svg.getScreenCTM());
       const rect = frame.getBoundingClientRect();
+      if (b.gold) accent(screen, p.x-base.left, p.y-base.top, "gold", target, icon("gold"));
+      if (b.revealed) accent(screen, p.x-base.left, p.y-base.top, type, target, icon(type));
       burst(
         frame,
-        p.x - rect.x,
-        p.y - rect.y,
+        p.x - rect.x - frame.clientLeft,
+        p.y - rect.y - frame.clientTop,
         type,
         type === "bomb"
           ? "−3"
@@ -484,14 +512,16 @@ function move(id, who) {
             : b.gold
               ? "+3"
               : "+1",
+        reduced ? 0 : 10 + Math.min(combo.count, 6) * 2,
       );
-      sound(type);
+      if (r.stop || !combo.title || who === 2 || b.gold) sound(type);
     }
-    if (hits.length)
-      $(who === 1 ? "pScore" : "bScore").animate(
-        [{ transform: "scale(1.5)" }, { transform: "scale(1)" }],
-        300,
-      );
+    if (hits.length && !reduced) {
+      const pulse = () => target.animate(
+        [{ transform: "scale(1.45)", color: "#ffed76" }, { transform: "scale(1)" }], 240);
+      if (hits.some(b => b.gold)) later(pulse, 395);
+      else pulse();
+    }
     if (s.done) later(() => finish(stars, old), 760);
     else if (s.turn === 2) later(bot, hits.length ? 620 : 260);
     else later(() => (busy = false), hits.length ? 310 : 0);
