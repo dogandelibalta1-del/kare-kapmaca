@@ -86,3 +86,9 @@ Node kural testleri, Chromium çevrimdışı maç ve 28 ekran kontrolü geçti. 
 feature/intro dalında açılış ve ana harita ortak logo.webp kullanıyor. Kıvılcım ile Kurnaz eşliğinde karenin kapanması ve yıldız görseli yaklaşık 1,72 saniye sürer. Dokunma, Enter veya boşluk açılışı geçer. Hareketi azalt tercihi etkinse animasyon atlanır. Haritaya her dönüşte tekrarlanmaz. Önbellek v2.8.
 
 Chromium emülasyonunda otomatik geçiş, çevrimdışı açılış, üç ekran boyutunda dokunarak geçiş, hareketi azalt ve 20 tamamlanmış bölüm kaydından 21. bölüme odaklanma kontrol edildi. Node kural testleri, tam maç ve 28 ekran kontrolü geçti. Fiziksel iPhone testi yapılmadı. [Açılış görüntüsü](docs/intro.webp)
+
+## 13 Aralık 2026 • Başlangıç Vadisi masası
+
+feature/valley-board dalı yalnız 1–10. bölümlerde wood.webp çerçevesi, valley.css görünümü ve valley.js SVG süslemelerini kullanır. Önbellek v2.9. Puanlama, dokunma hesapları ve kayıt biçimi değişmedi.
+
+Node testleri, Chromium mobil emülasyonunda çevrimdışı tam maç ve 28 ekran kontrolü geçti. 355×725 ölçüsünde 1, 9, 10 ve 11. bölümlerde tahta ölçüsü ve koordinat dönüşümü karşılaştırıldı. Bomba simgesine taşan inci vurgusu düzeltildi ve yerleşim tekrar incelendi. Fiziksel iPhone kontrolü yapılmadı. [9. bölüm](docs/valley-board.png)

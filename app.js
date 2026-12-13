@@ -1,3 +1,4 @@
+import {valleyPaint, bevel} from "./valley.js";
 import {resultCard} from "./results.js";
 import {rival} from "./regions.js";
 import { preview as matchup } from "./preview.js";
@@ -61,8 +62,10 @@ function glyph(t, x, y, size) {
   );
 }
 function board() {
+  const valley = s.level < 10;
   let out =
     '<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4dcaff"/><stop offset="1" stop-color="#3277f0"/></linearGradient><linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9a8b"/><stop offset="1" stop-color="#ef496f"/></linearGradient><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#243651"/><stop offset="1" stop-color="#192942"/></linearGradient><linearGradient id="goldtile" x2="0" y2="1"><stop stop-color="#63502c"/><stop offset="1" stop-color="#332d2c"/></linearGradient></defs>';
+  if (valley) out += valleyPaint;
   for (let i = 0; i < s.boxes.length; i++) {
     let b = s.boxes[i],
       x = pad + b.x * step,
@@ -70,12 +73,12 @@ function board() {
       own = b.items[1],
       fill =
         b.v === 1
-          ? "#126eca"
+          ? valley ? "url(#blue)" : "#126eca"
           : b.v === 2
-            ? "#bc254d"
+            ? valley ? "url(#red)" : "#bc254d"
             : b.gold
-              ? "url(#goldtile)"
-              : "url(#tile)";
+              ? valley ? "url(#honey)" : "url(#goldtile)"
+              : valley ? "url(#jade)" : "url(#tile)";
     out +=
       '<rect x="' +
       (x + 3) +
@@ -84,12 +87,13 @@ function board() {
       '" width="36" height="36" rx="6" fill="' +
       fill +
       '" stroke="' +
-      (b.gold ? "#d9a84d" : "#ffffff0c") +
+      (valley ? (b.gold ? "#ffed70" : "#68b4ab") : b.gold ? "#d9a84d" : "#ffffff0c") +
       '" stroke-width="' +
       (b.gold ? 1.2 : 0.6) +
       '" ' +
       (lastCaptured.includes(i) ? 'class="captured"' : "") +
       "/>";
+    if (valley) out += bevel(x,y,b.gold);
     if (b.v) {
       out +=
         '<text x="' +
@@ -168,7 +172,9 @@ function board() {
       x +
       '" cy="' +
       y +
-      '" r="4.1" fill="#eaf6ff" stroke="#80a8ed" stroke-width="1.5"/><circle cx="' +
+      (valley
+        ? '" r="4.1" fill="url(#pearl)" stroke="#06313a" stroke-width="1"/><circle cx="'
+        : '" r="4.1" fill="#eaf6ff" stroke="#80a8ed" stroke-width="1.5"/><circle cx="') +
       (x - 0.8) +
       '" cy="' +
       (y - 0.8) +
@@ -376,6 +382,7 @@ function enter(n, prepared) {
   selection = "bomb";
   $("home").hidden = true;
   $("gameScreen").hidden = false;
+  $("gameScreen").classList.toggle("valley", n < 10);
   $("gameScreen").classList.toggle("final", n === 99);
   const bw = 2 * pad + (s.w - 1) * step,
     bh = 2 * pad + (s.h - 1) * step,

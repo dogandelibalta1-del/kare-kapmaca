@@ -1,0 +1,34 @@
+#gameScreen.valley{
+ background:linear-gradient(#053537dd,#0b404260 22%,#062f3238 60%,#083732e8 90%),url(valley.webp) center/100% 100%;
+ text-shadow:0 2px 3px #022331,0 1px 5px #052935;
+}
+.valley #boardFrame{
+ border-color:transparent;
+ background:radial-gradient(ellipse,#19575a,#08363f 70%,#05232e);
+ box-shadow:0 6px 0 #692e12,0 11px 13px #0a1e21a8,inset 0 0 22px 11px #001b26;
+}
+.valley #boardFrame:before{
+ content:"";position:absolute;inset:-4px;background:url(wood.webp) center/100% 100%;
+ pointer-events:none;z-index:-1;
+}
+.valley #status,.valley #event{
+ align-self:center;background:linear-gradient(90deg,transparent,#053733e8 12% 88%,transparent);
+ padding-inline:18px;max-width:100%;color:#fff9cb;
+}
+.valley #status{color:#fff4ae!important;line-height:1.17}
+.valley #meta{color:#fff7cf}
+.valley .scores b{border-color:#ffe49a;box-shadow:inset 0 3px #fff4,0 3px #87441d,0 5px 6px #033a3288}
+.valley .scores .active{outline-color:#fff273}
+.valley nav button,.valley #restart,.valley #setup button{
+ background:linear-gradient(#33c4bd,#0f858e 48%,#055462);
+ border-color:#ffdf86;box-shadow:0 4px #78431b,inset 0 3px #ffffff47;
+}
+.valley #setup .selected{background:linear-gradient(#ba77ff,#6534b5);border-color:#ffeb6a;box-shadow:0 4px #c87717,inset 0 2px #fff7,0 0 9px #ffe778}
+.valley #begin{border-color:#fff4a1}
+.valley #board line[stroke-dasharray]{stroke:#a5ded2;opacity:.82}
+.valley #board line[stroke-width="10"]{opacity:.48}
+.valley #board > circle:nth-last-of-type(odd){fill:white}
+.valley #board .sparkle{filter:drop-shadow(0 1px 1px #6f3600);animation:goldLight 2.2s ease-in-out infinite}
+.valley .piece{filter:drop-shadow(0 1px 1px #001321aa)}
+@keyframes goldLight{50%{filter:drop-shadow(0 0 2px #ffda42) brightness(1.22)}}
+@media(prefers-reduced-motion:reduce){.valley #board .sparkle{animation:none}}
