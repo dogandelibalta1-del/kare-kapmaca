@@ -1,5 +1,6 @@
 import { maps } from "./levels.js";
-function make(level) {
+const histories = new WeakMap();
+function emptyBoard(level) {
   const map = maps[level],
     edges = [],
     boxes = [],
@@ -63,6 +64,10 @@ function make(level) {
                 ? { bomb: 3, trap: 3, gold: 5 }
                 : { bomb: 4, trap: 3, gold: 6 },
   };
+  return s;
+}
+function make(level) {
+  const s=emptyBoard(level), {boxes}=s;
   {
     let pool = boxes.map((_, i) => i);
     for (let i = 0; i < s.limits.gold; i++) {
@@ -134,6 +139,7 @@ function apply(s, i, who) {
     s.edges[i].v
   )
     return null;
+  histories.get(s)?.moves.push([i,who]);
   s.edges[i].v = who;
   let captured = [],
     events = [],
@@ -165,10 +171,14 @@ function apply(s, i, who) {
   return { captured, events, stop };
 }
 
-function start(s) {
+function start(s, audit=false) {
   if (s.phase !== "setup") return false;
   auto(s, 2);
   for (const b of s.boxes) Object.freeze(b.items);
+  if(audit)histories.set(s,{
+    level:s.level, moves:[],
+    setup:s.boxes.map(b=>({gold:b.gold,items:[...b.items]}))
+  });
   s.phase = "play";
   return true;
 }
@@ -184,3 +194,42 @@ function view(s) {
   };
 }
 export { make, inventory, place, auto, apply, start, view };
+
+// Only human-facing matches are logged. The worker never sees this history.
+// Consume a completed history once, without rerolling items or running the AI.
+export function verifiedResult(s, level) {
+  const history=histories.get(s);
+  if(!history || !s.done)return null;
+  histories.delete(s);
+  if(level!==history.level || s.level!==level)return null;
+  const check=emptyBoard(level);
+  if(history.moves.length!==check.edges.length || s.edges.length!==check.edges.length ||
+     history.setup.length!==check.boxes.length || s.boxes.length!==check.boxes.length)return null;
+  const {setup}=history;
+  if(setup.filter(b=>b.gold).length!==check.limits.gold)return null;
+  for(const [k,b] of setup.entries()){
+    if(typeof b.gold!=="boolean" || ![1,2].every(p=>[null,"bomb","trap"].includes(b.items[p])))return null;
+    Object.assign(check.boxes[k],b);
+  }
+  const player=inventory(check,1),bot=inventory(check,2);
+  if(player.bomb<0 || player.trap<0 || bot.bomb!==0 || bot.trap!==0)return null;
+  check.phase="play";
+  let run=0;
+  check.bestTurn=0;
+  for(const [edge,who] of history.moves){
+    const result=apply(check,edge,who);
+    if(!result || s.edges[edge].v!==who)return null;
+    if(who===1){
+      run+=result.captured.length;
+      check.bestTurn=Math.max(run,check.bestTurn);
+      if(check.turn!==1)run=0;
+    }
+  }
+  if(!check.done || check.turn!==s.turn || check.score[1]!==s.score[1] || check.score[2]!==s.score[2])return null;
+  for(const [k,b] of check.boxes.entries()){
+    const live=s.boxes[k];
+    if(b.v!==live.v || b.gold!==live.gold || b.revealed?.type!==live.revealed?.type ||
+       b.items[1]!==live.items[1] || b.items[2]!==live.items[2])return null;
+  }
+  return check;
+}

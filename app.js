@@ -426,7 +426,7 @@ $("auto").onclick = () => {
 };
 $("begin").onclick = () => {
   pointer = null;
-  if (E.start(s)) {
+  if (E.start(s,true)) {
     lastEvent = "";
     render();
     fitBoard();
@@ -479,11 +479,19 @@ function move(id, who) {
   sound("line");
   board();
   const combo = chain(streak, r.captured.length, r.stop);
-  if (who === 1) s.bestTurn = Math.max(s.bestTurn || 0, combo.count);
   const previousMedals=d.missions.medals;
-  const old = unlocked(d),
-    stars = s.done ? record(d, s) : 0;
+  const old = unlocked(d);
+  let stars=0;
   if (s.done) {
+    const verified=lv<=old && E.verifiedResult(s,lv);
+    if(!verified){
+      dialog(`<h3>Maç doğrulanamadı</h3><p>Bu maç kaydedilmedi. Önceki ilerlemen korundu.</p>
+        <button id="again" class="green">Tekrar oyna</button><button id="exit">Harita</button>`);
+      $("again").onclick=()=>enter(lv);
+      $("exit").onclick=showMap;
+      return;
+    }
+    stars=record(d,verified);
     persist();
     $("rules").disabled = true;
   }

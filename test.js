@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { make, apply, start, view, place, auto, inventory } from "./engine.js";
+import { verifiedResult, make, apply, start, view, place, auto, inventory } from "./engine.js";
 import { maps, names } from "./levels.js";
 import { choose } from "./ai.js";
 import { load, save, unlocked, record, grade, total } from "./save.js";
@@ -72,7 +72,7 @@ for (let i = 0; i < 100; i++) {
   assert.deepEqual(view(s), data);
   assert(!JSON.stringify(data).includes("items"));
   assert.equal(apply(s, 0, 1), null);
-  start(s);
+  start(s,true);
   assert(!place(s, 0, 1, "trap"));
   assert.equal(s.turn, 1);
   for (const j of [-1, 0.1, "0", s.edges.length])
@@ -86,6 +86,10 @@ for (let i = 0; i < 100; i++) {
     assert(apply(s, id, p));
   }
   assert(s.edges.every((e) => e.v));
+  const checked=verifiedResult(s,i);
+  assert.deepEqual(checked.score,s.score);
+  assert.deepEqual(checked.boxes,s.boxes);
+  assert.equal(verifiedResult(s,i),null);
   for (const p of [1, 2])
     assert.equal(
       s.score[p],
@@ -275,3 +279,21 @@ const invalid=load({getItem:k=>k==="kk-arena-v2"?JSON.stringify({
 assert.deepEqual(invalid.stars.slice(0,3),[3,0,0]);
 assert.deepEqual([invalid.wins,invalid.draws,invalid.boxes,invalid.goldBoxes,invalid.bombs,invalid.traps,invalid.bestTurn,invalid.run,invalid.frame],[2,0,142,12,8,6,71,2,0]);
 console.log("PASS clock jumps, invalid stats, locked frames and progression gaps");
+
+for(const change of [
+  s=>s.score[1]++, s=>s.boxes[0].v=3-s.boxes[0].v, s=>s.edges[2].v=0,
+  s=>s.boxes[0].gold=!s.boxes[0].gold, s=>s.level++, s=>s.turn=3-s.turn,
+  s=>s.boxes[0].revealed={type:"invalid"}
+]){
+  const s=make(0);
+  start(s,true);
+  assert.equal(verifiedResult(s,0),null);
+  for(let i=0;i<s.edges.length;i++)apply(s,i,s.turn);
+  change(s);
+  assert.equal(verifiedResult(s,0),null);
+}
+const incomplete=make(3);
+start(incomplete,true);
+incomplete.done=true;
+assert.equal(verifiedResult(incomplete,3),null);
+console.log("PASS 100 verified replays, mismatched results, incomplete and duplicate submission");
