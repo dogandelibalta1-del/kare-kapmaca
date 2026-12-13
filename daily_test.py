@@ -7,6 +7,7 @@ with sync_playwright() as p:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.set_default_timeout(7000)
+    page.add_init_script("const RealDate=Date;window.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[Date.now()]))}static now(){return RealDate.now()+Number(sessionStorage.offset||0)*86400000}}")
     page.goto("http://localhost:8066/")
     page.wait_for_function("navigator.serviceWorker.controller!==null")
     page.context.set_offline(True)
@@ -18,6 +19,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(950)
     page.screenshot(path="/tmp/reward.png")
     tap("#collect")
+    page.wait_for_selector("#calendar",state="hidden")
     page.reload()
     page.wait_for_selector("#profile .rim4")
     tap("#daily")
@@ -25,12 +27,15 @@ with sync_playwright() as p:
     tap("#collect")
     page.set_viewport_size(dict(width=320,height=480))
     for day in range(2,8):
-        page.evaluate("""()=>{const k='kk-chests-v1',s=JSON.parse(localStorage[k]);s.day-=1;localStorage[k]=JSON.stringify(s)}""")
+        page.evaluate("n=>sessionStorage.offset=n",day-1)
+        page.reload()
         tap("#daily")
         tap("#collect")
+        page.wait_for_selector(".reveal")
         assert page.locator(".week .owned").count()==day
         assert page.evaluate("calendar.scrollWidth<=calendar.clientWidth")
         tap("#collect")
+        page.wait_for_selector("#calendar",state="hidden")
     page.reload()
     page.wait_for_selector("#profile .rim10")
     tap("#daily")

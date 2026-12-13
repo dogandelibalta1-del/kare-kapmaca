@@ -1,5 +1,11 @@
 export const prizes = ["Yakut","Okyanus","Orman","Günbatımı","Kutup","Galaksi","Kraliyet"];
 const key="kk-chests-v1";
+let lastDay=0;
+const start=Date.now(), tick=performance.now();
+export function guardDay(day){lastDay=Math.max(lastDay,day)}
+export function clockIssue(now=Date.now(),elapsed=performance.now()-tick){
+  return localDay(new Date(now))<lastDay || Math.abs(now-start-elapsed)>300000;
+}
 export function localDay(now=new Date()){
   return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
 }
@@ -12,7 +18,7 @@ export function collection(storage){
   return {day:0,count:0};
 }
 export function available(state,day=localDay()){
-  return state.count<prizes.length && day>state.day;
+  return !clockIssue() && state.count<prizes.length && day>state.day;
 }
 export function claim(storage,day=localDay()){
   const current=collection(storage);

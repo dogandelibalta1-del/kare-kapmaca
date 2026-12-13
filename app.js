@@ -1,3 +1,4 @@
+import {openVault} from "./vault.js";
 import {mood, react} from "./mascot.js";
 import {setupMissions,completed} from "./missions.js";
 import {setupDaily} from "./daily.js";
@@ -321,14 +322,24 @@ if (window.visualViewport)
 let storage,
   worker,
   busy = false;
+function notice(message,temporary=false){
+  const w=$("warning");
+  w.textContent=message;
+  w.hidden=false;
+  if(temporary)setTimeout(()=>{if(w.textContent===message)w.hidden=true},5000);
+}
 try {
-  storage = localStorage;
-} catch {}
+  storage=await openVault(localStorage,notice);
+} catch(error) {
+  notice(error.message?.startsWith("Kayıt doğrulanamadı")?error.message:"Kayıt açılamadı. Bu oturum kaydedilmeyecek.");
+  storage={getItem:()=>null,setItem:()=>{throw Error("Kayıt kapalı")}};
+}
 const d = load(storage),
   panel = $("panel"),
   pending = new Set();
 function persist() {
-  $("warning").hidden = save(d, storage);
+  if(!save(d,storage))return Promise.resolve(false);
+  return storage.flush().then(()=>true,()=>{notice("Kayıt yapılamadı. Depolamayı ve açık sekmeleri kontrol et.");return false});
 }
 audio(d);
 const refreshMissions=setupMissions(d);

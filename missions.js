@@ -1,4 +1,4 @@
-import {localDay} from "./rewards.js";
+import {localDay,clockIssue} from "./rewards.js";
 import {icon} from "./art.js";
 
 const goals = [
@@ -7,6 +7,7 @@ const goals = [
   ["Rakibini 2 bombana yakala",2,icon("bomb")]
 ];
 export function missions(raw, day=localDay()){
+  if(clockIssue() && raw?.day)day=raw.day;
   const valid = Number.isInteger(raw?.day) && raw.day>=day && raw.day<=100000;
   const values=goals.map(([,limit],i)=>{
     const value=raw?.values?.[i];
@@ -20,7 +21,7 @@ export function completed(state){
 }
 export function advance(raw, gains, day=localDay()){
   const state=missions(raw,day);
-  if(state.day!==day || completed(state)===goals.length)return state;
+  if(clockIssue() || state.day!==day || completed(state)===goals.length)return state;
   state.values=goals.map(([,limit],i)=>Math.min(limit,state.values[i]+gains[i]));
   if(completed(state)===goals.length)state.medals++;
   return state;
@@ -39,7 +40,7 @@ export function setupMissions(d){
         const n=state.values[i];
         return `<div class="missionRow ${n===limit?'done':''}">${image}<div>${label}<progress value="${n}" max="${limit}"></progress></div><b>${n===limit?'✓ ':''}${n}/${limit}</b></div>`;
       }).join('')}
-      <small>Yalnızca biten maçlar sayılır. Görevler gece yarısı yenilenir.</small>
+      <small>${clockIssue()?'Tarihi kontrol edip oyunu yeniden aç. Görevler duraklatıldı.':'Yalnızca biten maçlar sayılır. Görevler gece yarısı yenilenir.'}</small>
       <button class="green">Haritaya dön</button>`;
     panel.querySelector('button').onclick=()=>panel.close();
   }

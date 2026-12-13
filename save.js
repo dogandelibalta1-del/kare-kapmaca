@@ -1,5 +1,5 @@
 import {missions,advance} from "./missions.js";
-import {collection} from "./rewards.js";
+import {collection,guardDay,clockIssue} from "./rewards.js";
 const key = "kk-arena-v2";
 export function load(storage) {
   function read(k) {
@@ -17,6 +17,11 @@ export function load(storage) {
   );
   const count = (k) =>
     Number.isSafeInteger(data[k]) && data[k] > 0 ? data[k] : 0;
+  const gap=stars.indexOf(0);
+  if(gap>=0)stars.fill(0,gap);
+  const games=count("games"), wins=Math.min(games,count("wins"));
+  const boxes=Math.min(count("boxes"),games*71);
+  const bestRun=Math.min(wins,Math.max(count("bestRun"),count("run")));
   return {
     stars,
     missions: missions(data.missions),
@@ -27,17 +32,15 @@ export function load(storage) {
     nickname: typeof data.nickname === "string" ? data.nickname.trim().slice(0,16) || "Oyuncu" : "Oyuncu",
     avatar: count("avatar") < 10 ? count("avatar") : 0,
     frame: count("frame") < 4 + collection(storage).count ? count("frame") : 0,
-    goldBoxes: count("goldBoxes"),
-    bombs: count("bombs"),
-    traps: count("traps"),
-    run: count("run"),
-    bestRun: count("bestRun"),
-    bestTurn: count("bestTurn"),
+    goldBoxes: Math.min(boxes,games*6,count("goldBoxes")),
+    bombs: Math.min(games*4,count("bombs")),
+    traps: Math.min(games*3,count("traps")),
+    run: Math.min(bestRun,count("run")),
+    bestRun,
+    bestTurn: Math.min(71,count("bestTurn")),
     earlier: data.earlier === true || (data.bestTurn === undefined && (count("games")>0 || stars.some(Boolean))),
-    games: count("games"),
-    wins: count("wins"),
-    draws: count("draws"),
-    boxes: count("boxes"),
+    games,wins,boxes,
+    draws: Math.min(games-wins,count("draws")),
   };
 }
 export function unlocked(d) {
@@ -82,6 +85,7 @@ export function record(d, s) {
     if (box.revealed?.type === "trap") d.traps++;
   }
   d.missions=advance(d.missions,[+(diff>0),d.goldBoxes-goldBefore,d.bombs-bombsBefore]);
+  if(!clockIssue())guardDay(d.missions.day);
   d.games++;
   d.boxes += count;
   d.wins += +(diff > 0);

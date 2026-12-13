@@ -192,14 +192,14 @@ assert.equal(achievements(legacy)[0][2],1);
 assert.equal(legacy.games,0);
 const career = load(null);
 const round = {score:[0,1,-3],bestTurn:6,boxes:[
- ...Array.from({length:12},()=>({v:1,gold:true})),
+ ...Array.from({length:12},(_,i)=>({v:1,gold:i<6})),
  {v:2,revealed:{type:"bomb"}},{v:2,revealed:{type:"trap"}},
  {v:1,revealed:{type:"bomb"}}
 ]};
 for(let level=0;level<100;level++) record(career,{...round,level});
 assert.equal(career.bombs,100);
 assert.equal(career.traps,100);
-assert.equal(career.goldBoxes,1200);
+assert.equal(career.goldBoxes,600);
 assert.equal(career.bestTurn,6);
 assert.equal(career.run,100);
 assert(achievements(career).every(([, ,n,max])=>n>=max));
@@ -265,3 +265,13 @@ assert.deepEqual(missions(questData.missions,tomorrow),{day:tomorrow,values:[0,0
 assert.equal(advance(questData.missions,[3,5,2],tomorrow).medals,2);
 assert.deepEqual(missions({day:tomorrow,values:[-3,null,"2"]},tomorrow).values,[0,0,0]);
 console.log("PASS daily missions, attribution, caps, persistence, midnight reset and medals");
+
+import {clockIssue} from "./rewards.js";
+assert(clockIssue(Date.now()+86400000));
+assert(clockIssue(Date.now()-86400000));
+const invalid=load({getItem:k=>k==="kk-arena-v2"?JSON.stringify({
+ stars:[3,0,3],games:2,wins:8,draws:7,bombs:50,traps:20,goldBoxes:50,boxes:200,bestTurn:80,run:20,frame:10
+}):null});
+assert.deepEqual(invalid.stars.slice(0,3),[3,0,0]);
+assert.deepEqual([invalid.wins,invalid.draws,invalid.boxes,invalid.goldBoxes,invalid.bombs,invalid.traps,invalid.bestTurn,invalid.run,invalid.frame],[2,0,142,12,8,6,71,2,0]);
+console.log("PASS clock jumps, invalid stats, locked frames and progression gaps");

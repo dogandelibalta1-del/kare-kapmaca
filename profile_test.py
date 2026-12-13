@@ -6,9 +6,9 @@ with sync_playwright() as p:
  page.set_default_timeout(8000)
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
+ page.add_init_script("localStorage['kk-arena-v2']=JSON.stringify({stars:Array(12).fill(3),games:23,wins:15,draws:2,boxes:199})")
  page.goto('http://localhost:8066/')
  page.wait_for_function('navigator.serviceWorker.controller!==null')
- page.evaluate("localStorage['kk-arena-v2']=JSON.stringify({stars:Array(12).fill(3),games:23,wins:15,draws:2,boxes:199})")
  page.context.set_offline(True)
  page.reload()
  def tap(q): page.locator(q).tap()

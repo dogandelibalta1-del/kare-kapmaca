@@ -56,8 +56,14 @@ with sync_playwright() as p:
         page.wait_for_timeout(235)
     assert page.locator('#again').is_visible()
     tap('#exit')
-    assert page.evaluate("JSON.parse(localStorage['kk-arena-v2']).games") == 1
-    page.evaluate("localStorage['kk-arena-v2']=JSON.stringify({taught:true,stars:Array(99).fill(2)})")
+    tap('#profile')
+    assert page.locator('dd').first.inner_text()=='1'
+    tap('.profileClose')
+    page.evaluate("""async()=>{
+      const {openVault}=await import('./vault.js'),{load,save}=await import('./save.js');
+      const storage=await openVault(localStorage,()=>{}),d=load(storage);
+      d.stars=Array(99).fill(2).concat(0);save(d,storage);await storage.flush()
+    }""")
     page.reload()
     tap('#focus')
     tap('#playArena')
