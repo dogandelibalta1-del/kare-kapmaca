@@ -1,0 +1,54 @@
+# Geliştirme günlüğü • 13 Aralık 2026
+
+## Başlangıç
+
+Temel kaynak 79fee58, çalışma dalı feature/arena-100. Önceki sürüm tüm kuralları, 20 haritayı ve görünümü index.html içinde tutuyordu. Bot kurulumda otomatik öğe yerleştiriyordu. Eski son oyun araması kendi bilinen tuzaklarını ve bombalarını dikkate almıyordu. Yeni arama tarafı da durum anahtarına katıyor. İki tarafın bildiği veriler farklı olduğu için oyuncu yerleşimi aramaya gönderilmiyor.
+
+## Kesin kurallar
+
+Oyuncu başlar. Komşu noktaların boş yatay veya dikey kenarlarından biri çizilir. Son kenar sahibine normal kare 1, altın kare toplam 3 puan verir ve tur devam eder. Kare alınmazsa sıra değişir. Rakibin bombası 3 puan düşürür, negatif skor geçerlidir. Rakibin tuzağı puan düşürmez. İkisi de turu bitirir. Ortak kenar iki kareyi de kapatabilir. Ödüller ve cezalar ayrı toplanır. Herhangi bir tetiklenme turu bitirir. İki taraf aynı hücreye bağımsız yerleşebilir. Her taraf hücre başına tek öğe koyar. Kendi öğesi etkisizdir. Kurulum bitince yerleşimler kilitlenir.
+
+| Bölüm | Taraf başına bomba | Taraf başına tuzak | Ortak altın |
+|---|---:|---:|---:|
+|1–3|1|1|1|
+|4–6|2|1|2|
+|7–10|2|2|3|
+|11–25|3|2|4|
+|26–50|3|3|5|
+|51–100|4|3|6|
+
+Yalnız galibiyet bölüm açar. Kazanılan kare oranı %65 ve %80 eşiklerinde ikinci ve üçüncü yıldızı getirir. Yüksek sonuç korunur.
+
+## Dosyalar ve değişiklikler
+
+- engine.js geometriyi geçerli karelerden türetir. Puan, sıra, haklar ve görünür bot verisi burada hesaplanır.
+- ai.js güvenli kenar, fırsat, zincir kaybı ve son 12 kenarda bilinen öğelerle minimax kullanır. Önceki 13 kenar eşiği, taraf bilgisinin arama uzayını büyütmesi nedeniyle 12 oldu. Her bölümde aynı algoritma var. worker.js aramayı ayrı iş parçacığında yürütür. Worker açılamazsa aynı algoritma ana iş parçacığında çalışır.
+- levels.js içinde 1 geçerli kare, 0 boşluktur. İlk 20 ad ve geometri kaynak ile aynı. Yeni 80 tasarımın onuncuları kale finalleridir. Büyük Kale 9×9 sınır içinde 71 kare, 100 nokta, 172 kenar içerir.
+- map.js on bölgeyi, kıvrımlı yolu ve kilitleri çizer. valley.webp ve realms.webp bu oyun için üretildi. art.js özgün SVG simgelerini, effects.js parçacıkları ve sentezlenen sesleri içerir.
+- index.html, style.css, app.js ekranları, dokunmayı, öğreticiyi, maç geçişlerini ve sonuçları yönetir. Maç değişince zamanlayıcılar temizlenir ve worker sonlandırılır.
+- save.js eski kk-strategy-v1 dizisini değiştirmeden kk-arena-v2 verisiyle en yüksek yıldız üzerinden birleştirir. Açık bölüm yıldızlardan türetilir. Kayıt yalnız cihazdadır.
+- manifest.webmanifest ve sw.js yerel dosyaları önbelleğe alır. Her sürümde önbellek kimliğini yenileyin, yeni çalışma dosyalarını listeye ekleyin.
+
+## Doğrulama
+
+- test.js geçti. 100 harita ortak kenarlardan bağlı. Dönüş ve yansıma dahil tekrar yok. Geçerli kenarlar hücrelerle eşleşiyor. 100 tam maç, 10.000 kurulum, iki taraflı puanlama, çift kapanış, özel öğe çakışmaları, geçersiz hamleler, bot veri sınırı, kayıt ve yıldız eşikleri sınandı. Ayrıca ilk 20 bölüm orijinal kaynakla programatik karşılaştırıldı.
+- mobile.py Chromium 131 mobil emülasyonunda geçti. 320×480, 320×568, 375×667, 390×740, 430×932, 844×390, 568×320 ölçülerinde 1 ve 100. bölüm hazırlık ve maç ekranlarında 28 kontrol yapıldı. Boyut farkı toleransı 0,01 piksel. İlk ölçümde 230 ve 229,99998 piksel aynı kareyi ifade ediyordu. İlk bölüm düğmesinin alttaki oynat düğmesiyle çakışması düzeltildi.
+- İlk çevrimiçi yüklemeden sonra ağ kesilerek yeniden açılış, bir maçın sonuca ulaşması, çizgiye dokunma, noktadan sürükleme ve bot önizlemesinde yeniden başlatma doğrulandı. Son bölüm ekranına kayıt fikstürüyle erişildi. Ayrı tarayıcı kontrolünde öğreticinin 11 adımı, tekrar zorunlu gösterilmemesi ve ses ile müzik ayarlarının korunması geçti.
+
+## Denge deneyi
+
+sim.js her bölümde 40 fırsatçı, 40 güvenli kenar arayan, 20 aynı aramayı kullanan ilk oyuncu ile oynadı. Her iki taraf otomatik yerleştirdi. Skor farkı ilk oyuncu eksi bottur. Rastgele yerleşim ve eşit tercihler nedeniyle sonuçlar çalıştırmalar arasında değişir.
+
+| İlk oyuncu | Galibiyet | Beraberlik | Yenilgi | Ortalama fark |
+|---|---:|---:|---:|---:|
+|Fırsatçı|153|41|3806|−21,26|
+|Güvenli|645|98|3257|−10,80|
+|Aynı arama|965|56|979|−0,29|
+
+Ortalama 107,08 hamle, 4,43 bomba ve 2,93 tuzak tetiklenmesi ölçüldü. En uzun bölüm 175 hamleyle 99. bölüm. Ortalama bölüm ve strateji sürelerinin maç sayısına göre ağırlıklı değeri yaklaşık 0,060 ms, tek en yüksek örnek 105,16 ms. Bunlar Node ortamında karar süreleri, tarayıcı çizimini ve iş parçacığı aktarımını içermez. balance.csv içinde strateji başına kazanma sayıları, maç başına hamleler, iki tarafın toplam tetiklemeleri, altın kare farkı ve süreler bulunur.
+
+## Açık işler
+
+İlk bölümde fırsatçı strateji 6/40, güvenli strateji 12/40, eşit arama 8/20 kazandı. Son bölümde aynı sayılar 0/40, 2/40 ve 11/20. Yeni oyuncu için zorluk riski var. Eşit aramada bölüm başına 20 maç kesin denge yargısı için az. Gerçek oyuncularla ilk üç bölüm ve 99–100 maç süresi ölçülmeli. Hak tablosu ve bot seviyesi korunmalı.
+
+Fiziksel iPhone Safari, çentik ve araç çubuğu geçişleri, düşük donanımda FPS, ses kesintileri, yüklü PWA yükseltmesi ve gerçek final galibiyet kutlaması henüz doğrulanmadı. Yayından önce bu kontroller ve resimlerin farklı ekran yoğunluklarında görsel değerlendirmesi yapılmalı. Ana dal ve canlı yayın değiştirilmedi.

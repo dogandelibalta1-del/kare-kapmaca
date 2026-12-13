@@ -1,132 +1,102 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1426"><title>Kare Kapmaca · Arena</title><style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2e4967 0,transparent 48%),linear-gradient(155deg,#101e35,#080f1e 70%);color:#edf4ff;font:14px system-ui,-apple-system,sans-serif;min-height:100dvh}main{max-width:540px;margin:auto;padding:max(13px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}button{font:inherit;font-weight:750;color:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #ffffff1c;background:linear-gradient(180deg,#273b57,#1c2b43);border-radius:12px}button:disabled{opacity:.38;cursor:default}button:active:not(:disabled){transform:translateY(1px)}[hidden]{display:none!important}header{display:flex;align-items:center;gap:10px;margin-bottom:12px}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#d9f3ff,#4f8be0 48%,#2d4f93);box-shadow:0 5px 18px #478bdb50,inset 0 1px #fff8;color:#0e203d;font-size:31px;font-weight:900}h1{font-size:20px;margin:0;letter-spacing:1.1px;line-height:1.15}.sub{font-size:10px;color:#96aecb;letter-spacing:2.5px;margin-top:4px}.stars{margin-left:auto;color:#ffdb82;background:#17243b;border:1px solid #e3b96140;padding:8px 10px;border-radius:11px;font-weight:850;white-space:nowrap}.modes{display:flex;background:#0c1729;border:1px solid #ffffff14;padding:4px;gap:4px;border-radius:13px;margin-bottom:12px}.modes button{flex:1;padding:9px 4px;border-color:transparent;background:transparent;color:#a4b5ce}.modes .selected{background:linear-gradient(180deg,#39516d,#263951);color:#fff;border:1px solid #a8bdd44a;box-shadow:0 2px 7px #0004}.modes #strategy.selected{color:#ffe2a0;border-color:#cda45766;background:linear-gradient(180deg,#544630,#342e2b)}#levels{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:0 0 11px}#levels button{min-width:0;height:35px;padding:2px;font-size:12px;position:relative}#levels .active{background:linear-gradient(#4c94e6,#2b60ae);border-color:#a0d4ff}#levels .won{color:#ffdf8e}#levels small{display:block;font-size:7px;line-height:7px;color:#ffdf8e}.meta{display:flex;justify-content:space-between;gap:5px;align-items:center;margin:8px 0;color:#9aabc5;font-size:11px}.meta b{font-size:14px;color:#f1f7ff}.scores{display:grid;grid-template-columns:1fr 1fr;gap:8px}.score{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #466a9d55;border-radius:15px;background:linear-gradient(145deg,#243e60,#17263e);box-shadow:inset 0 1px #ffffff12}.score.bot{background:linear-gradient(145deg,#4a3047,#29253a);border-color:#b9687550}.avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#1b5e9e;color:#bceaff;font-size:17px;box-shadow:inset 0 1px #fff3}.bot .avatar{background:#943d5a;color:#ffe0e5}.score span{font-size:10px;letter-spacing:.8px;color:#b0bfd6;font-weight:750}.score b{font-size:29px;margin-left:auto;line-height:1;color:#87d6ff;font-variant-numeric:tabular-nums}.bot b{color:#ff9ba9}.score.active{border-color:#6ac9ff;box-shadow:0 0 14px #399df329}.bot.active{border-color:#ff829b;box-shadow:0 0 14px #fa536329}.bar{height:3px;border-radius:5px;background:#28374d;margin:10px 0 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#75d7ff,#e9bd68);width:0;transition:width .2s}.status{text-align:center;font-weight:850;letter-spacing:.8px;font-size:13px;margin:9px 0}.board{background:radial-gradient(ellipse at top,#263b55,#101d31 75%);border:1px solid #5c78984d;border-radius:20px;padding:6px;box-shadow:inset 0 0 24px #0004,0 10px 26px #0005;position:relative;overflow:hidden}#board{display:block;width:100%;height:clamp(270px,44dvh,540px);touch-action:none;user-select:none;-webkit-user-select:none}.mark{font-weight:900;font-size:16px;text-anchor:middle;dominant-baseline:central}.preview{stroke:#ffdc7e;stroke-width:7;stroke-linecap:round;animation:pulse .5s infinite alternate;filter:drop-shadow(0 0 4px #ffce68)}@keyframes pulse{to{opacity:.42}}.fresh{stroke-dasharray:1;animation:draw .4s ease-out}@keyframes draw{from{stroke-dashoffset:1}}.captured{animation:capture .45s ease-out}@keyframes capture{0%{opacity:.3;filter:brightness(2)}100%{opacity:1}}.event{min-height:32px;display:flex;align-items:center;justify-content:center;text-align:center;color:#b8c9de;font-size:11px;padding:6px 2px}.setup,.powers{border:1px solid #ffffff16;background:linear-gradient(145deg,#1e3049,#142238);padding:10px;border-radius:15px;margin-bottom:8px}.setup h2{margin:0 0 6px;font-size:13px;color:#f7d898}.items{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{display:flex;align-items:center;gap:7px;padding:7px;text-align:left;min-height:42px}.item.selected{border-color:#f7cb76;box-shadow:inset 0 0 14px #f2c76b19}.item b{margin-left:auto;color:#f8db93;font-size:11px}.item-icon{width:27px;height:27px;display:block}.setup-actions{display:flex;gap:7px;margin-top:8px}.setup-actions button{flex:1;padding:9px 4px;font-size:11px}.primary{background:linear-gradient(180deg,#f3d18b,#c89442);color:#201b18;border-color:#f7dc9a;box-shadow:0 3px 12px #c99a3730}.powers{display:flex;align-items:center;gap:7px;justify-content:space-between;padding:7px}.powers .item{flex:1;font-size:12px}.powers small{color:#a1afc8;max-width:90px;text-align:right;font-size:10px}.actions{display:flex;gap:7px;margin-top:8px}.actions button{flex:1;padding:11px 5px;font-size:12px}.actions .rules{flex:0 0 37px;font-size:17px}.result{background:linear-gradient(145deg,#443b2c,#1a2c43);border:1px solid #bd975c66;border-radius:14px;padding:12px;text-align:center;margin:8px 0}.result strong,.result b,.result span{display:block}.result strong{color:#ffdb7d;font-size:23px}.result span{color:#b7c8db;font-size:12px;margin-top:3px}dialog{max-width:360px;width:calc(100% - 32px);border:1px solid #6b829e;border-radius:20px;padding:20px;background:#192a43;color:#edf4ff}dialog::backdrop{background:#000b}dialog p{font-size:13px;line-height:1.5;color:#c6d3e5}dialog button{width:100%;padding:10px} @media(max-width:360px){h1{font-size:17px}.logo{width:38px;height:38px}.stars{padding:6px;font-size:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
- .board-legend{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:11px;color:#bacce3;padding:8px 0 2px}.board-legend span{display:inline-flex;align-items:center;gap:5px}.board-legend i{display:inline-block;width:16px;height:4px;border-radius:4px;background:var(--c)}.board-legend .gold{color:#ffda83}
-/* Compact arena layout: preserve square geometry and prioritize playable space. */
-main{max-width:580px;padding:max(7px,env(safe-area-inset-top)) 9px max(9px,env(safe-area-inset-bottom))}
-header{gap:8px;margin-bottom:7px}.logo{width:32px;height:32px;border-radius:9px;font-size:23px}h1{font-size:17px;letter-spacing:.8px}.sub{font-size:8px;letter-spacing:1.4px;margin-top:2px}.stars{font-size:12px;padding:5px 8px}
-.modes{padding:2px;gap:3px;border-radius:10px;margin-bottom:6px}.modes button{padding:4px 3px;min-height:30px;font-size:12px;border-radius:8px}
-#levels{gap:3px;margin-bottom:4px}#levels button{height:29px;border-radius:8px;font-size:11px}
-.meta{margin:5px 1px;font-size:10px}.meta b{font-size:13px}
-.scores{gap:6px}.score{padding:5px 8px;gap:5px;border-radius:10px}.score .avatar{width:25px;height:25px;border-radius:7px;font-size:13px}.score span{font-size:9px;letter-spacing:.3px}.score b{font-size:25px}.bar{margin:5px 0 0;height:3px}
-.turnline{display:flex;justify-content:space-between;align-items:center;gap:5px;min-height:27px;padding:3px 1px}.status{margin:0;font-size:11px;letter-spacing:0;text-align:left}.board-legend{padding:0;gap:7px;flex-wrap:nowrap;font-size:9px;white-space:nowrap}.board-legend span{gap:3px}.board-legend i{width:11px;height:3px}
-.board{padding:3px;border-radius:15px}
-#board{width:100%;height:auto;max-height:min(730px,max(435px,calc(100dvh - 218px)));display:block;touch-action:none}
-.event{min-height:24px;padding:4px 1px;font-size:10px;line-height:1.25}
-.setup{padding:6px;margin:0 0 5px;border-radius:10px}.setup h2{font-size:11px;margin-bottom:4px}.items{gap:5px}.item{padding:4px 6px;min-height:33px;font-size:12px}.item-icon{width:22px;height:22px}.setup-actions{gap:5px;margin-top:4px}.setup-actions button{padding:5px 3px;min-height:30px}
-.actions{display:flex;align-items:stretch;gap:5px;margin-top:2px}.actions>button{padding:5px 3px;min-height:44px;flex:1;font-size:11px;border-radius:10px;white-space:nowrap}.actions .rules{flex:0 0 34px;font-size:17px}
-.actions .powers{flex:1.15;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;margin:0;padding:2px;border-radius:10px}.actions .powers .item{justify-content:center;gap:3px;border:0;background:transparent;min-height:25px;padding:2px 3px;font-size:11px;white-space:nowrap}.actions .powers .item.selected{background:#28595d;box-shadow:inset 0 0 0 1px #72e1d1}.actions .powers .item-icon{width:19px;height:19px}.actions .powers small{max-width:none;text-align:center;font-size:8px;line-height:11px}
-.result{padding:6px;margin:3px 0}.result strong{font-size:19px}
-@media(max-width:360px){h1{font-size:15px}.logo{width:29px;height:29px}.stars{font-size:10px}.board-legend{gap:4px;font-size:8px}.status{font-size:10px}.actions>button{font-size:10px}}
-@media(orientation:landscape) and (max-height:500px){#board{max-height:435px}}
-
-/* Fit one square board inside the visible mobile viewport, including setup controls. */
-html,body{margin:0;min-height:0}
-main{height:100vh;height:100dvh;max-width:580px;display:flex;flex-direction:column;padding:max(5px,env(safe-area-inset-top)) 8px max(6px,env(safe-area-inset-bottom));overflow:hidden}
-main>*{flex-shrink:0}
-header{margin-bottom:5px}.modes{margin-bottom:4px}.modes button{min-height:29px}#levels{margin-bottom:2px}#levels button{height:27px}
-.meta{margin:3px 1px}.score{padding:4px 7px}.turnline{min-height:24px}
-.board-slot{flex:1 1 0;min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden}
-.board-slot .board{width:100%;height:100%;max-width:100%;max-height:100%;padding:3px;border-radius:13px}
-#board{width:100%;height:100%;max-height:none;display:block}
-.setup{padding:5px;margin-bottom:4px}.setup h2{font-size:10px;line-height:1.2;margin:0 0 3px}.setup .item{min-height:30px;padding:3px 5px}.setup-actions{margin-top:3px}.setup-actions button{min-height:29px;padding:3px}
-.event{height:29px;min-height:29px;max-height:29px;overflow:hidden;padding:2px 1px;font-size:10px;line-height:12px}
-.actions{margin-top:1px}.actions>button{min-height:41px}.actions .powers{min-height:41px}
-.result{margin:2px 0;padding:4px}.result strong{font-size:16px}.result b{font-size:12px}.result span{font-size:10px;margin:0}
-@media (orientation:landscape) and (max-height:500px){main{height:auto;min-height:100dvh;overflow:visible}.board-slot{flex:none;height:min(85vw,460px)}}
-
-/* Chapter map, separate from the compact match view. */
-.home{padding: max(9px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0,#27445e50,transparent 60%)}
-.home header{margin-bottom:13px}.home .logo{width:42px;height:42px;font-size:29px;border-radius:12px}.home h1{font-size:19px}.home .sub{font-size:9px}
-.map-intro{padding:7px 4px 12px}.eyebrow{color:#dbb975;font-size:9px;font-weight:800;letter-spacing:2px}.map-intro h2{font-size:29px;line-height:1.15;margin:4px 0;color:#f0f4ff;letter-spacing:.2px}.map-intro p{font-size:12px;color:#aebfd6;margin:5px 0 0}
-.map-scroll{min-height:0;flex:1 1 0;overflow:auto;overscroll-behavior:contain;border-radius:20px;border:1px solid #607f9a66;background:linear-gradient(160deg,#20354c,#101e32);box-shadow:inset 0 0 30px #07101c70;scrollbar-width:thin}
-.map-world{position:relative;width:100%;height:850px;max-width:460px;margin:auto;overflow:hidden}.map-art{position:absolute;width:100%;height:100%;inset:0}.map-node{position:absolute;transform:translate(-50%,-50%);width:120px;min-height:72px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0;gap:4px;color:#cfdded;z-index:1}.map-node:active:not(:disabled){transform:translate(-50%,-50%) scale(.97)}.map-node:disabled{opacity:1}.node-circle{width:49px;height:49px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#50657d,#26384f);border:2px solid #71869d;box-shadow:0 5px 0 #101e31,0 7px 10px #0005,inset 0 1px #ffffff38;color:#e2eaf4;font-size:22px;font-weight:900}.node-name{font-size:11px;font-weight:800;white-space:nowrap;text-shadow:0 2px 4px #000}.node-stars{color:#ffda83;font-size:13px;line-height:12px;letter-spacing:2px}.map-node.locked .node-circle{color:#8a9cb5;border-color:#4b617c;background:linear-gradient(145deg,#35475f,#263449)}.map-node.locked .node-name{color:#a3b2c7}.map-node.available .node-circle{background:linear-gradient(145deg,#69beff,#2862b6);border-color:#b5e4ff;box-shadow:0 5px 0 #153968,0 0 20px #50a8ff70,inset 0 1px #fff8}.map-node.current .node-circle{outline:3px solid #e5c37d;outline-offset:3px}.map-node.won .node-circle{background:linear-gradient(145deg,#f6d58c,#a77635);border-color:#ffe6ad;color:#332818;box-shadow:0 5px 0 #674922,0 0 18px #e2b65340}.home-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;color:#aebfd6;font-size:11px}.home-footer button{width:36px;height:36px;font-size:18px}
-.game-head{height:34px;gap:6px;margin-bottom:5px}.game-head #backMap{font-size:12px;min-height:32px;padding:3px 9px;border-radius:10px}.game-brand{font-size:12px;letter-spacing:.5px;font-weight:900;color:#c8d8ed;margin:auto}.game-head .stars{margin-left:0}.game-head .stars span{font-size:11px}.game-head .stars{white-space:nowrap}.actions>button{min-height:44px}.actions .rules{flex-basis:42px}
-@media(max-width:360px){.game-brand{font-size:10px}.home h1{font-size:16px}.home .logo{width:34px;height:34px}}
-.map-node.milestone .node-circle{border-color:#e3b86d;border-radius:17px;transform:rotate(0deg)}.map-node.milestone .node-name{color:#f4d48c}.map-world{background:radial-gradient(ellipse at 0 70%,#31544f66,transparent 55%),radial-gradient(ellipse at 100% 90%,#244e6f88,transparent 55%)}</style></head><body><main id="home" class="home"><header><div class="logo">▦</div><div><h1>KARE KAPMACA</h1><div class="sub">STRATEJİ ARENASI</div></div><div class="stars">★ <span id="homeStars">0 / 60</span></div></header><div class="map-intro"><div class="eyebrow">01 / ARENA YOLCULUĞU</div><h2>Zafer yolu</h2><p id="mapProgress"></p></div><div class="map-scroll" id="mapScroll"><div class="map-world" id="mapWorld"><svg id="mapArt" class="map-art" viewBox="0 0 340 1641" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="terrain" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 15L15 0 30 15 15 30Z" fill="none" stroke="#91bfdc" stroke-opacity=".075"/></pattern><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#23475a"/><stop offset="1" stop-color="#172b48"/></linearGradient><linearGradient id="route" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9fc9e1"/><stop offset="1" stop-color="#e3ba6c"/></linearGradient></defs><rect width="340" height="100%" fill="url(#terrain)"/><path d="M0 54Q75 10 126 60T256 44L340 20V200Q276 243 310 306L340 365V510Q250 450 210 520T0 515Z" fill="url(#land)" opacity=".55"/><path d="M0 690Q70 625 120 690T260 658L340 700V850H0Z" fill="#294b55" opacity=".45"/><g fill="none" stroke="#9cc9e0" stroke-opacity=".10"><path d="M0 122Q90 12 150 115T340 100M0 140Q90 30 150 133T340 118M0 158Q90 48 150 151T340 136M0 590Q80 530 170 605T340 590M0 610Q80 550 170 625T340 610M0 630Q80 570 170 645T340 630"/></g><g fill="#accfe4" opacity=".16"><path d="M28 235l18-31 18 31h-10v11H39v-11zM278 466l21-36 21 36h-13v11h-15v-11zM40 755l17-29 17 29h-10v10H50v-10zM269 96l17-29 17 29h-10v10h-14V96z"/></g><g fill="none" stroke-linecap="round"><path id="routeBase" d="" stroke="#0b1728" stroke-width="17"/><path id="routeTop" d="" stroke="url(#route)" stroke-width="2.5" stroke-dasharray="5 8" opacity=".8"/></g></svg><div id="mapNodes"></div></div></div><div class="home-footer"><span>Bir arena seç ve mücadeleye başla.</span><button id="homeRules" aria-label="Kurallar">?</button></div></main><main id="gameScreen" hidden><header class="game-head"><button id="backMap" aria-label="Haritaya dön">‹ Harita</button><div class="game-brand">KARE KAPMACA</div><div class="stars">★ <span id="stars">0 / 60</span></div></header><div class="meta"><b id="level"></b><span id="meta"></span></div><div class="scores"><div class="score" id="pCard"><div class="avatar">S</div><span>SEN · PUAN</span><b id="pScore">0</b></div><div class="score bot" id="bCard"><div class="avatar">B</div><span>BOT · PUAN</span><b id="bScore">0</b></div></div><div class="turnline"><div class="status" id="status" aria-live="polite"></div><div class="board-legend"><span><i style="--c:#38c9ff"></i>Sen</span><span><i style="--c:#ff607e"></i>Bot</span><span id="goldLegend" class="gold">★ +3</span></div></div><section id="setup" class="setup"><h2 id="setupTitle">Gizli yerleşim</h2><div class="items"><button class="item" id="bomb"><span id="bombIcon"></span>Bomba<b id="bombN"></b></button><button class="item" id="trap"><span id="trapIcon"></span>Tuzak<b id="trapN"></b></button></div><div class="setup-actions"><button id="auto">Otomatik yerleştir</button><button id="begin" class="primary">Maçı başlat</button></div></section><div class="board-slot" id="boardSlot"><div class="board" id="boardFrame"><svg id="board" aria-label="Oyun alanı" preserveAspectRatio="xMidYMid meet"></svg></div></div><div class="event" id="event" aria-live="polite"></div><div id="result" class="result" hidden></div><div class="actions"><button id="restart" aria-label="Tekrar başlat">↻ Tekrar</button><button id="next" class="primary" disabled>Sonraki →</button><button id="rules" class="rules" aria-label="Kurallar">?</button></div><noscript>JavaScript etkin olmalı.</noscript></main><dialog id="rulesDialog"><h2>Arena kuralları</h2><p><b>Normal kare:</b> Kareyi kapat, 1 puan al ve tekrar oyna.</p><p><b>Bomba:</b> Rakip kapatırsa kareyi kazanır ancak 3 puan kaybeder ve hamle sırası karşı tarafa geçer. Puan eksiye düşebilir.</p><p><b>Tuzak:</b> Rakip kareyi alır ama tekrar hamle yapamaz.</p><p><b>Altın:</b> Bölüme göre 1–4 görünür altın kare bulunur; her biri 3 puan. İki tarafın gizli yerleşimleri birbirinden bağımsızdır. Kendi tuzağın sana zarar vermez.</p><p>Yerleşimde aynı yeteneğe yeniden dokunarak kaldırabilirsin. Her maç haklar yenilenir. İki tarafın hakları eşittir ve bölüm büyüdükçe artar. En yüksek puan kazanır; yıldızlar kazanılan kare oranına göre verilir.</p><button id="closeRules">Tamam</button></dialog><script>const maps=[["111","111","111"],["0111","1111","1110"],["1111","1111","1110"],["1111","1111","1111"],["1110","1111","1111","0110"],["1110","1111","1111","1110"],["1111","1111","1111","1110"],["01110","11111","11111","01100"],["1111","1111","1111","1111"],["01110","11111","11111","01110"],["01100","11110","11111","01111","00110"],["11111","11111","11111","11100"],["11111","11011","11111","11111"],["11111","11111","11111","11111"],["01110","11111","11111","11111","01110"],["11111","11011","11011","11111","11110"],["111110","111110","011110","011111","001111"],["111111","110011","111111","110011","111100"],["11111","11111","11111","11111","11111"],["11111","11011","11111","10001","11111","11011"]],names=["Başlangıç","Kırpık Köşe","İlk Adım","Düz Arena","Basamak","Çıkıntı","Köşe Savunması","Küçük Kanatlar","Dört Köşe","İlk Kale","Kıvrım","Kanca","İlk Boşluk","Geniş Arena","Elmas","İkiz Boşluk","Merdiven","Geçitler","Büyük Meydan","İkiz Kale"];const E=(function engine(maps){
- function make(level){
-  const map=maps[level],edges=[],boxes=[],points=new Map(),ids=new Map();
-  function edge(x,y,d){const key=d+":"+x+","+y;if(!ids.has(key)){ids.set(key,edges.length);edges.push({x,y,d,v:0,b:[]});for(const [a,b] of [[x,y],[x+(d?0:1),y+(d?1:0)]])points.set(a+","+b,{x:a,y:b})}return ids.get(key)}
-  for(let y=0;y<map.length;y++)for(let x=0;x<map[y].length;x++)if(map[y][x]==="1"){const a=[edge(x,y,0),edge(x,y+1,0),edge(x,y,1),edge(x+1,y,1)],k=boxes.length;boxes.push({x,y,a,v:0,gold:false,items:[null,null,null],revealed:null});a.forEach(i=>edges[i].b.push(k))}
-  const s={level,edges,boxes,dots:[...points.values()],w:Math.max(...map.map(a=>a.length))+1,h:map.length+1,turn:1,done:false,score:[0,0,0],phase:"setup",limits:level<3?{bomb:1,trap:1,gold:1}:level<6?{bomb:2,trap:1,gold:2}:level<10?{bomb:2,trap:2,gold:3}:{bomb:3,trap:2,gold:4}};
-  {let pool=boxes.map((_,i)=>i);for(let i=0;i<s.limits.gold;i++){let j=Math.floor(Math.random()*pool.length);boxes[pool.splice(j,1)[0]].gold=true}}
-  return s
- }
- function inventory(s,who){return {bomb:s.limits.bomb-s.boxes.filter(b=>b.items[who]==="bomb").length,trap:s.limits.trap-s.boxes.filter(b=>b.items[who]==="trap").length}}
- function place(s,k,who,type){if(s.phase!=="setup"||!s.boxes[k]||![null,"bomb","trap"].includes(type))return false;let b=s.boxes[k];if(b.items[who]===type){b.items[who]=null;return true}if(type&&inventory(s,who)[type]<=0)return false;b.items[who]=type;return true}
- function auto(s,who){for(const type of ["bomb","trap"]){while(inventory(s,who)[type]>0){const pool=s.boxes.map((b,i)=>({b,i})).filter(o=>!o.b.items[who]);if(!pool.length)break;let max=Math.max(...pool.map(o=>o.b.a.reduce((n,j)=>n+(s.edges[j].b.length===2?1:0),0)+(type==="trap"&&o.b.gold?1:0)));let options=pool.filter(o=>o.b.a.reduce((n,j)=>n+(s.edges[j].b.length===2?1:0),0)+(type==="trap"&&o.b.gold?1:0)>=max-1);place(s,options[Math.floor(Math.random()*options.length)].i,who,type)}}}
- function apply(s,i,who){if(s.phase!=="play"||s.done||s.turn!==who||!s.edges[i]||s.edges[i].v)return null;s.edges[i].v=who;let captured=[],events=[],stop=false;const opponent=3-who;
- for(const k of s.edges[i].b){const b=s.boxes[k];if(b.v||!b.a.every(j=>s.edges[j].v))continue;b.v=who;captured.push(k);const gain=b.gold?3:1;s.score[who]+=gain;if(b.gold)events.push({type:"gold",who,k});const item=b.items[opponent];if(item){b.revealed={type:item};if(item==="bomb"){s.score[who]-=3;stop=true;events.push({type:"bomb",who,k})}else{stop=true;events.push({type:"trap",who,k})}}}
- if(!captured.length||stop)s.turn=opponent;s.done=s.boxes.every(b=>b.v);return {captured,events,stop}
- }
- function choose(s){
- const {edges,boxes}=s,free=edges.map((e,i)=>e.v?-1:i).filter(i=>i>=0),c=boxes.map(b=>b.a.filter(i=>edges[i].v).length),weight=k=>boxes[k].gold?3:1,rand=a=>a[Math.floor(Math.random()*a.length)];if(!free.length)return -1;
- // Only public weights are used by the exact search; hidden player items never enter decision-making.
- if(free.length<=13){
- const ix=new Map(free.map((id,i)=>[id,i])),masks=boxes.map(b=>b.v?0:b.a.reduce((m,id)=>ix.has(id)?m|(1<<ix.get(id)):m,0)),adj=free.map(id=>edges[id].b.filter(k=>masks[k]).map(k=>[masks[k],weight(k)])),full=(1<<free.length)-1,memo=new Int16Array(1<<free.length);memo.fill(-32768);memo[0]=0;
- function val(left,i){const bit=1<<i,next=left^bit;let got=0;for(const [mask,w] of adj[i])if((mask&left)===bit)got+=w;return got?got+solve(next):-solve(next)}
- function solve(left){if(memo[left]!==-32768)return memo[left];let best=-999;for(let bits=left;bits;bits&=bits-1){const i=31-Math.clz32(bits&-bits);best=Math.max(best,val(left,i))}memo[left]=best;return best}
- let best=-999,opts=[];free.forEach((id,i)=>{const v=val(full,i);if(v>best){best=v;opts=[id]}else if(v===best)opts.push(id)});return rand(opts)
- }
- const cap=free.filter(i=>edges[i].b.some(k=>c[k]===3));if(cap.length){const n=i=>edges[i].b.filter(k=>c[k]===3).reduce((a,k)=>a+weight(k)-(boxes[k].items[2]?0.15:0),0),max=Math.max(...cap.map(n));return rand(cap.filter(i=>n(i)===max))}
- const safe=free.filter(i=>edges[i].b.every(k=>c[k]<2));if(safe.length){const n=i=>edges[i].b.filter(k=>c[k]===1).reduce((a,k)=>a+weight(k),0),min=Math.min(...safe.map(n));return rand(safe.filter(i=>n(i)===min))}
- function loss(i){const used=edges.map(e=>!!e.v),n=c.slice(),q=[];let total=0,stopped=false;function put(j,first){if(used[j]||stopped)return;used[j]=true;for(const k of edges[j].b){n[k]++;if(n[k]===4&&!first){total+=weight(k);if(boxes[k].items[2]==="bomb"){total-=3;stopped=true}if(boxes[k].items[2]==="trap")stopped=true}if(n[k]===3){const a=boxes[k].a.find(t=>!used[t]);if(a!==undefined)q.push(a)}}}put(i,true);for(let j=0;j<q.length&&!stopped;j++)put(q[j],false);return total}
- const ranked=free.map(i=>[i,loss(i)]),min=Math.min(...ranked.map(a=>a[1]));return rand(ranked.filter(a=>a[1]===min))[0]
- }
- return {make,inventory,place,auto,apply,choose}
-})(maps);(function game(E,levels,names){
- const $=id=>document.getElementById(id),svg=$("board"),step=42,pad=16;
- let s,lv=0,stars=[],timer,token=0,preview=-1,lastMove=-1,lastBot=-1,selection="bomb",lastEvent="",lastCaptured=[],pointer=null;
- const icons={bomb:'<path d="M15 6l3-3m-1 6 4-1m-8-3 1-3" stroke="#ffcf83" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="13" r="7" fill="#ff765f"/><circle cx="8" cy="11" r="2" fill="#ffd9a5"/><path d="M11 6l2-2 3 3-2 2" fill="#ffd089"/>',trap:'<path d="M3 8l3 7 4-5 4 5 4-7 3 9-9 4-9-4z" fill="#d9a5ff" stroke="#7d51c0" stroke-width="1.1"/><path d="M4 6h16M12 4v4" stroke="#f4ddff" stroke-width="1.6" stroke-linecap="round"/>',gold:'<path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#f5c55d" stroke="#fff0a5" stroke-width="1.1"/>'};
- const icon=(type)=>'<svg class="item-icon" viewBox="0 0 24 24" aria-hidden="true">'+icons[type]+'</svg>';
- function load(){try{const a=JSON.parse(localStorage.getItem("kk-strategy-v1"));if(Array.isArray(a))return Array.from({length:levels.length},(_,i)=>Math.max(0,Math.min(3,Math.floor(Number(a[i])||0))))}catch{}return Array(levels.length).fill(0)}
- function unlocked(){let i=0;while(i<levels.length-1&&stars[i])i++;return i}
- function init(n){clearTimeout(timer);token++;lv=n;s=E.make(n);preview=lastMove=lastBot=-1;lastCaptured=[];lastEvent="";pointer=null;selection="bomb";E.auto(s,2);const bw=2*pad+(s.w-1)*step,bh=2*pad+(s.h-1)*step,side=Math.max(bw,bh);svg.setAttribute("viewBox",((bw-side)/2)+" "+((bh-side)/2)+" "+side+" "+side);$("result").hidden=true;$("next").disabled=true;drawLevels();render()}
- function drawLevels(){
- const total=stars.reduce((a,b)=>a+b,0),open=unlocked(),won=stars.filter(Boolean).length;
- $("stars").textContent=total+" / "+levels.length*3;$("homeStars").textContent=total+" / "+levels.length*3;$("mapProgress").textContent=won+" / "+levels.length+" arena tamamlandı · "+(won===levels.length?"Tüm arenalar açık":"Sıradaki arena "+(open+1));
- const nodes=$("mapNodes");nodes.replaceChildren();const xs=levels.map((_,i)=>i%2?245:95),height=140+79*(levels.length-1);$("mapWorld").style.height=height+"px";const art=$("mapArt");art.setAttribute("viewBox","0 0 340 "+height);const route=xs.map((x,i)=>i?" C"+xs[i-1]+" "+(70+(i-1)*79+43)+" "+x+" "+(70+i*79-43)+" "+x+" "+(70+i*79):"M"+x+" 70").join("");$("routeBase").setAttribute("d",route);$("routeTop").setAttribute("d",route);
- levels.forEach((_,i)=>{const b=document.createElement("button"),locked=i>open;b.className="map-node"+((i+1)%10===0?" milestone":"")+(locked?" locked":stars[i]?" won":" available")+(i===open&&!stars[i]?" current":"");b.style.left=(xs[i]/340*100)+"%";b.style.top=((70+i*79)/height*100)+"%";b.disabled=locked;b.setAttribute("aria-label","Bölüm "+(i+1)+" "+names[i]+(locked?" kilitli":""));const circle=document.createElement("span");circle.className="node-circle";circle.innerHTML=locked?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>':String(i+1);b.append(circle);const label=document.createElement("span");label.className="node-name";label.textContent=(locked?(i+1)+". ":"")+names[i];b.append(label);if(!locked){const rating=document.createElement("span");rating.className="node-stars";rating.textContent="★".repeat(stars[i])+"☆".repeat(3-stars[i]);b.append(rating)}b.onclick=()=>enter(i);nodes.append(b)})
- }
- function enter(i){if(i>unlocked())return;$("home").hidden=true;$("gameScreen").hidden=false;init(i);fitBoard()}
- function showMap(){clearTimeout(timer);token++;pointer=null;preview=-1;$("gameScreen").hidden=true;$("home").hidden=false;drawLevels();const target=$("mapNodes").children[unlocked()];if(target&&unlocked()>2)$("mapScroll").scrollTop=Math.max(0,target.offsetTop-$("mapScroll").clientHeight/2)}
- function ep(e){let x=pad+e.x*step,y=pad+e.y*step;return[x,y,x+(e.d?0:step),y+(e.d?step:0)]}
- function line(e,a){let [x,y,X,Y]=ep(e);return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" '+a+'/>'}
- function glyph(t,x,y,size){return '<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24">'+icons[t]+'</svg>'}
- function board(){let out='<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4dcaff"/><stop offset="1" stop-color="#3277f0"/></linearGradient><linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9a8b"/><stop offset="1" stop-color="#ef496f"/></linearGradient><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#243651"/><stop offset="1" stop-color="#192942"/></linearGradient><linearGradient id="goldtile" x2="0" y2="1"><stop stop-color="#63502c"/><stop offset="1" stop-color="#332d2c"/></linearGradient></defs>';
- for(let i=0;i<s.boxes.length;i++){let b=s.boxes[i],x=pad+b.x*step,y=pad+b.y*step,own=b.items[1],fill=b.v===1?"#1e5385":b.v===2?"#74334a":b.gold?"url(#goldtile)":"url(#tile)";out+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="36" height="36" rx="6" fill="'+fill+'" stroke="'+(b.gold?"#d9a84d":"#ffffff0c")+'" stroke-width="'+(b.gold?1.2:.6)+'" '+(lastCaptured.includes(i)?'class="captured"':'')+'/>';
- if(b.v){out+='<text x="'+(x+21)+'" y="'+(y+21)+'" class="mark" fill="'+(b.v===1?"#a4e7ff":"#ffc1cb")+'">'+(b.gold?"+3":b.v===1?"S":"B")+'</text>';if(b.revealed)out+=glyph(b.revealed.type,x+23,y+3,15)}
- else {if(b.gold)out+=glyph("gold",x+12,y+12,18);if(own)out+=glyph(own,x+(b.gold?22:10),y+(b.gold?4:10),b.gold?16:22)}
- }
- // Solid SVG strokes are visible even for perfectly horizontal and vertical lines.
- for(let i=0;i<s.edges.length;i++){
-  const e=s.edges[i];
-  if(i===preview){out+=line(e,'class="preview"');continue}
-  if(!e.v){out+=line(e,'stroke="#7185a5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5" opacity=".7"');continue}
-  const color=e.v===1?"#38c9ff":"#ff607e",highlight=e.v===1?"#b8f2ff":"#ffd0d8";
-  if(i===lastBot&&e.v===2)out+=line(e,'stroke="#ffd27e" stroke-width="13" opacity=".48" stroke-linecap="round"');
-  out+=line(e,'stroke="'+color+'" stroke-width="10" opacity=".22" stroke-linecap="round"');
-  out+=line(e,'stroke="'+color+'" stroke-width="6.4" stroke-linecap="round"');
-  out+=line(e,'stroke="'+highlight+'" stroke-width="1.4" opacity=".85" stroke-linecap="round"');
- }
- for(const p of s.dots){let x=pad+p.x*step,y=pad+p.y*step;out+='<circle cx="'+x+'" cy="'+y+'" r="4.1" fill="#0b172c" stroke="#9db5d6" stroke-width="1.5"/><circle cx="'+(x-.8)+'" cy="'+(y-.8)+'" r="1.1" fill="#e6f3ff"/>'}
- svg.innerHTML=out}
- function render(){
- $("level").textContent="Bölüm "+(lv+1)+" · "+names[lv];$("meta").textContent=s.dots.length+" nokta · "+s.boxes.length+" kare";$("pScore").textContent=s.score[1];$("bScore").textContent=s.score[2];$("pCard").classList.toggle("active",s.phase==="play"&&s.turn===1&&!s.done);$("bCard").classList.toggle("active",s.phase==="play"&&s.turn===2&&!s.done);const setup=s.phase==="setup",inv=E.inventory(s,1);$("setup").hidden=!setup;$("setupTitle").textContent="Gizli yerleşim · "+s.limits.bomb+" bomba + "+s.limits.trap+" tuzak";$("bombN").textContent=inv.bomb+"/"+s.limits.bomb;$("trapN").textContent=inv.trap+"/"+s.limits.trap;$("bomb").classList.toggle("selected",selection==="bomb");$("trap").classList.toggle("selected",selection==="trap");
- $("status").textContent=setup?"Savunmanı hazırla":s.done?(s.score[1]>s.score[2]?"Zafer!":s.score[1]===s.score[2]?"Berabere":"Bot kazandı"):s.turn===1?"Sıra sende":preview>=0?"Bot hamlesini çiziyor":"Bot düşünüyor";
- $("status").style.color=setup?"#f6d27c":s.turn===1?"#81d8ff":"#ff9eaf";$("event").textContent=lastEvent|| (setup?"Bir yetenek seç, ardından bir kareye dokun.":"Boş çizgiye dokun veya iki noktayı birleştir.");board()
- }
- function finish(){let p=s.score[1],b=s.score[2],r=$("result");r.hidden=false;if(p>b){const owned=s.boxes.filter(b=>b.v===1).length/s.boxes.length,n=owned>=.8?3:owned>=.65?2:1;stars[lv]=Math.max(stars[lv],n);try{localStorage.setItem("kk-strategy-v1",JSON.stringify(stars))}catch{}drawLevels();r.innerHTML="<strong>"+"★".repeat(n)+"☆".repeat(3-n)+"</strong><b>"+(lv===levels.length-1?"Tüm bölümler tamam!":"Zafer! Yeni bölüm açıldı.")+"</b><span>"+p+" – "+b+" puan</span>";$("next").disabled=lv===levels.length-1}else{r.innerHTML="<strong>"+(p===b?"Berabere":"Bu kez bot kazandı")+"</strong><span>"+p+" – "+b+" puan · Yeniden dene.</span>"}}
- function move(i,who){let result=E.apply(s,i,who);if(!result)return;lastMove=i;if(who===2)lastBot=i;lastCaptured=result.captured;const whoName=who===1?"Sen":"Bot";lastEvent=result.events.map(e=>e.type==="bomb"?whoName+" bombaya yakalandı · −3 puan · sıra değişti":e.type==="trap"?whoName+" tuzağa yakalandı · sıra değişti":whoName+" altın kare aldı · +3 puan").join(" • ")||(result.captured.length?whoName+" "+result.captured.length+" kare kazandı":"");if(s.done)finish();render();if(!s.done&&s.turn===2)bot()}
- function bot(){let t=token;timer=setTimeout(()=>{if(t!==token||s.done||s.turn!==2)return;preview=E.choose(s);if(preview<0)return;render();timer=setTimeout(()=>{if(t!==token||s.done||s.turn!==2)return;let i=preview;preview=-1;move(i,2)},650)},500)}
- function point(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
- function near(p){let best=-1,dist=step*.32;s.edges.forEach((e,i)=>{if(e.v)return;let [x,y,X,Y]=ep(e),t=((p.x-x)*(X-x)+(p.y-y)*(Y-y))/(step*step);if(t<.1||t>.9)return;let d=Math.hypot(p.x-x-t*(X-x),p.y-y-t*(Y-y));if(d<dist){dist=d;best=i}});return best}
- function dot(p){let x=Math.round((p.x-pad)/step),y=Math.round((p.y-pad)/step);return s.dots.some(d=>d.x===x&&d.y===y)&&Math.hypot(p.x-pad-x*step,p.y-pad-y*step)<step*.4?{x,y}:null}
- svg.addEventListener("pointerdown",e=>{if(s.done||s.turn!==1||pointer)return;e.preventDefault();pointer={p:point(e),id:e.pointerId};try{svg.setPointerCapture(e.pointerId)}catch{}});
- svg.addEventListener("pointerup",e=>{if(!pointer||pointer.id!==e.pointerId)return;e.preventDefault();let a=pointer.p,p=point(e);pointer=null;if(s.done||s.turn!==1)return;if(s.phase==="setup"){const x=Math.floor((p.x-pad)/step),y=Math.floor((p.y-pad)/step),k=s.boxes.findIndex(b=>b.x===x&&b.y===y);if(k>=0){if(!E.place(s,k,1,selection))lastEvent="Bu yetenekten hakkın kalmadı.";else lastEvent="Yerleşim güncellendi.";render()}return}let i=-1;if(Math.hypot(p.x-a.x,p.y-a.y)>step*.4){let A=dot(a),B=dot(p);if(A&&B&&Math.abs(A.x-B.x)+Math.abs(A.y-B.y)===1)i=s.edges.findIndex(e=>!e.v&&e.x===Math.min(A.x,B.x)&&e.y===Math.min(A.y,B.y)&&e.d===(A.x===B.x?1:0))}else i=near(p);if(i>=0)move(i,1)});
- svg.addEventListener("pointercancel",()=>pointer=null);svg.addEventListener("lostpointercapture",()=>pointer=null);
- $("bomb").onclick=()=>{selection="bomb";render()};$("trap").onclick=()=>{selection="trap";render()};$("auto").onclick=()=>{E.auto(s,1);lastEvent="Boş hakların otomatik yerleştirildi.";render()};$("begin").onclick=()=>{s.phase="play";lastEvent="Maç başladı!";render();fitBoard()};
- $("backMap").onclick=()=>{if(s&&s.phase==="play"&&!s.done&&s.edges.some(e=>e.v)&&!window.confirm("Devam eden maçtan çıkılsın mı?"))return;showMap()};$("restart").onclick=()=>init(lv);$("next").onclick=()=>{if(lv<unlocked())init(lv+1)};$("rules").onclick=$("homeRules").onclick=()=>$("rulesDialog").showModal();$("closeRules").onclick=()=> $("rulesDialog").close();
- $("bombIcon").innerHTML=icon("bomb");$("trapIcon").innerHTML=icon("trap");
- const slot=$("boardSlot"),frame=$("boardFrame");function fitBoard(){const size=Math.floor(Math.min(slot.clientWidth,slot.clientHeight));if(size>0){frame.style.width=size+"px";frame.style.height=size+"px"}}if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(fitBoard);observer.observe(slot)}window.addEventListener("resize",fitBoard);if(window.visualViewport)window.visualViewport.addEventListener("resize",fitBoard);
- stars=load();showMap();
- })(E,maps,names);</script></body></html>
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"
+    />
+    <meta name="theme-color" content="#183472" />
+    <title>Kare Kapmaca</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="home">
+      <div id="scroll"><div id="world"></div></div>
+      <header>
+        <b id="total"></b>
+        <h1>KARE<br /><em>KAPMACA</em></h1>
+        <button class="round" id="prefs" aria-label="Ayarlar"></button>
+      </header>
+      <button id="focus"></button>
+    </main>
+    <main hidden id="gameScreen">
+      <nav>
+        <button class="round" id="backMap" aria-label="Haritaya dön">‹</button>
+        <div><strong id="level"></strong><small id="meta"></small></div>
+        <button class="round" id="rules" aria-label="Ayarlar ve kurallar">
+          ?
+        </button>
+      </nav>
+      <div class="scores">
+        <b id="pCard"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M4 7L20 2l16 5v13Q35 31 20 38 5 31 4 20Z"
+              fill="#123688"
+              stroke="#caf5ff"
+              stroke-width="2"
+            />
+            <path d="M20 5l13 4v11q-1 9-13 15Z" fill="#316ceb" />
+            <path
+              d="M8 13l7 5 5-9 5 9 7-5-3 13H11Z"
+              fill="#ffce25"
+              stroke="#fff088"
+              stroke-linejoin="round"
+            />
+            <path d="M12 23h16" stroke="#ea8116" stroke-width="2" />
+            <path d="M20 16l3 4-3 3-3-3z" fill="#fff" /></svg
+          >Sen <span id="pScore"></span></b
+        ><b id="bCard"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M20 5v8M3 20v6m34-6v6"
+              stroke="#ffd984"
+              stroke-width="5"
+              stroke-linecap="round"
+            />
+            <circle cx="20" cy="5" r="4" fill="#ffdc5d" />
+            <rect x="4" y="10" width="32" height="26" rx="10" fill="#ffd5dc" />
+            <rect x="4" y="10" width="32" height="23" rx="10" fill="white" />
+            <rect x="7" y="15" width="26" height="15" rx="7" fill="#461143" />
+            <path
+              d="M13 21v3m14-3v3"
+              stroke="#ff6262"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M17 24q3 3 6 0"
+              stroke="#fff"
+              fill="none"
+              stroke-width="1.5"
+            /></svg
+          ><span id="bScore"></span> Bot</b
+        >
+      </div>
+      <div id="status"></div>
+      <div id="boardSlot">
+        <div id="boardFrame">
+          <svg id="board" aria-label="Oyun tahtası"></svg>
+        </div>
+      </div>
+      <div id="event"></div>
+      <div id="setup">
+        <button id="bomb"><i id="bombIcon"></i>Bomba <b id="bombN"></b></button>
+        <button id="trap"><i id="trapIcon"></i>Tuzak <b id="trapN"></b></button>
+        <button id="auto">Otomatik yerleştir</button>
+      </div>
+      <footer>
+        <button id="restart" aria-label="Tekrar başlat">↻</button
+        ><button id="begin" class="green">Maçı başlat</button>
+      </footer>
+    </main>
+    <dialog id="panel"></dialog>
+    <aside hidden id="warning">
+      Kayıt yapılamadı. Tarayıcı depolamasını kontrol et.
+    </aside>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+import assert from "node:assert/strict";
+import { make, apply, start, view, place, auto, inventory } from "./engine.js";
+import { maps, names } from "./levels.js";
+import { choose } from "./ai.js";
+import { load, save, unlocked, record, grade, total } from "./save.js";
+assert.equal(maps.length, 100);
+assert.equal(names.length, 100);
+const seen = new Set();
+for (let i = 0; i < 100; i++) {
+  const s = make(i),
+    m = maps[i];
+  const band = [3, 6, 10, 25, 50, 100].findIndex((n) => i < n);
+  const [bomb, trap, gold] = [
+    [1, 1, 1],
+    [2, 1, 2],
+    [2, 2, 3],
+    [3, 2, 4],
+    [3, 3, 5],
+    [4, 3, 6],
+  ][band];
+  assert.deepEqual(s.limits, { bomb, trap, gold });
+  assert.equal(s.boxes.filter((b) => b.gold).length, gold);
+  const cells = new Set([0]);
+  for (const k of cells)
+    for (const id of s.boxes[k].a) for (const n of s.edges[id].b) cells.add(n);
+  assert.equal(cells.size, s.boxes.length);
+  assert.equal(cells.size, m.join("").replaceAll("0", "").length);
+  const keys = new Set();
+  for (const { x, y, a } of s.boxes) {
+    assert.equal(m[y][x], "1");
+    const target = [
+      x + "," + y + ",0",
+      x + "," + (y + 1) + ",0",
+      x + "," + y + ",1",
+      x + 1 + "," + y + ",1",
+    ];
+    assert.deepEqual(
+      a.map((j) => {
+        const e = s.edges[j];
+        return [e.x, e.y, e.d].join(",");
+      }),
+      target,
+    );
+    target.forEach((t) => keys.add(t));
+  }
+  assert.equal(keys.size, s.edges.length);
+  let rot = m;
+  for (let r = 0; r < 4; r++) {
+    for (const shape of [rot, [...rot].reverse()])
+      assert(!seen.has(shape.join("/")), "duplicate " + (i + 1));
+    rot = Array.from(rot[0], (_, j) =>
+      rot
+        .map((row) => row[j])
+        .reverse()
+        .join(""),
+    );
+  }
+  seen.add(m.join("/"));
+  for (let n = 0; n < 100; n++) {
+    const game = make(i);
+    assert.deepEqual(inventory(game, 2), { bomb: 0, trap: 0 });
+    assert.equal(game.boxes.filter((b) => b.items[2] === "trap").length, trap);
+    assert.equal(game.boxes.filter((b) => b.items[2] === "bomb").length, bomb);
+    assert.equal(game.boxes.filter((b) => b.gold).length, gold);
+  }
+  const data = view(s);
+  assert(place(s, 0, 1, "bomb"));
+  assert(place(s, 0, 1, "trap"));
+  assert.equal(inventory(s, 1).bomb, bomb);
+  auto(s, 1);
+  assert.equal(s.boxes[0].items[1], "trap");
+  assert.deepEqual(view(s), data);
+  assert(!JSON.stringify(data).includes("items"));
+  assert.equal(apply(s, 0, 1), null);
+  start(s);
+  assert(!place(s, 0, 1, "trap"));
+  assert.equal(s.turn, 1);
+  for (const j of [-1, 0.1, "0", s.edges.length])
+    assert.equal(apply(s, j, 1), null);
+  assert.equal(apply(s, 0, 2), null);
+  assert(apply(s, 0, 1));
+  assert.equal(apply(s, 0, 2), null);
+  while (!s.done) {
+    const p = s.turn;
+    const id = p === 2 ? choose(view(s)) : s.edges.findIndex((e) => !e.v);
+    assert(apply(s, id, p));
+  }
+  assert(s.edges.every((e) => e.v));
+  for (const p of [1, 2])
+    assert.equal(
+      s.score[p],
+      s.boxes
+        .filter((b) => b.v === p)
+        .reduce(
+          (n, b) => n + (b.gold ? 3 : 1) - (b.items[3 - p] === "bomb" ? 3 : 0),
+          0,
+        ),
+    );
+}
+assert.deepEqual([make(99).dots.length, make(99).boxes.length], [100, 71]);
+for (const p of [1, 2])
+  for (const own of [null, "bomb", "trap"])
+    for (const enemy of [null, "bomb", "trap"])
+      for (const gold of [true, false]) {
+        const s = make(0),
+          b = s.boxes[0];
+        b.items[p] = own;
+        b.items[3 - p] = enemy;
+        b.gold = gold;
+        s.phase = "play";
+        s.turn = p;
+        b.a.slice(1).forEach((j) => (s.edges[j].v = 3 - p));
+        const r = apply(s, b.a[0], p);
+        assert.deepEqual(r.captured, [0]);
+        assert.equal(b.v, p);
+        assert.equal(s.score[p], (gold ? 3 : 1) - (enemy === "bomb" ? 3 : 0));
+        assert.equal(s.turn, enemy ? 3 - p : p);
+        assert.equal(r.stop, !!enemy);
+      }
+for (const a of ["bomb", "trap", null])
+  for (const b of ["bomb", "trap", null]) {
+    const s = make(4),
+      j = s.edges.findIndex((e) => e.b.length === 2);
+    s.phase = "play";
+    s.edges[j].b.forEach((k, n) => {
+      const box = s.boxes[k];
+      box.gold = !!n;
+      box.items[2] = [a, b][n];
+      box.a.forEach((i) => {
+        if (i !== j) s.edges[i].v = 2;
+      });
+    });
+    assert.equal(apply(s, j, 1).captured.length, 2);
+    assert.equal(s.score[1], 4 - 3 * [a, b].filter((t) => t === "bomb").length);
+    assert.equal(s.turn, a || b ? 2 : 1);
+  }
+for (const [n, g] of [
+  [64, 1],
+  [65, 2],
+  [79, 2],
+  [80, 3],
+])
+  assert.equal(grade(1, n, 100), g);
+assert.equal(grade(0, 100, 100), 0);
+assert.equal(grade(-1, 100, 100), 0);
+const store = {
+  getItem(k) {
+    return this[k];
+  },
+  setItem(k, v) {
+    this[k] = v;
+  },
+};
+store["kk-arena-v2"] = "{";
+assert.equal(unlocked(load(store)), 0);
+store["kk-strategy-v1"] = "[3,2,1]";
+const d = load(store);
+assert.equal(unlocked(d), 3);
+assert.equal(total(d), 6);
+const match = make(3);
+for (const score of [
+  [0, 1, 1],
+  [0, -1, 2],
+  [0, 1, 0],
+]) {
+  match.score = score;
+  record(d, match);
+  assert.equal(unlocked(d), score[1] > score[2] ? 4 : 3);
+}
+record(d, { ...match, level: 0 });
+assert.equal(d.stars[0], 3);
+d.music = true;
+assert(save(d, store));
+assert.deepEqual(load(store), d);
+console.log(
+  "PASS: geometry, 100 games, 10000 deployments, scoring, visibility, progression and migration",
+);

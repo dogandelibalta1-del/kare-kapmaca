@@ -1,0 +1,52 @@
+const cacheName = "kare-kapmaca-" + self.registration.scope + "-v2.2";
+const assets = [
+  "./",
+  "index.html",
+  "style.css",
+  "manifest.webmanifest",
+  "app.js",
+  "engine.js",
+  "ai.js",
+  "levels.js",
+  "worker.js",
+  "save.js",
+  "map.js",
+  "art.js",
+  "effects.js",
+  "valley.webp",
+  "realms.webp",
+  "icon.png",
+  "small.png",
+  "nunito-latin-900-normal.woff2",
+  "nunito-latin-ext-900-normal.woff2",
+];
+self.oninstall = (e) =>
+  e.waitUntil(caches.open(cacheName).then((c) => c.addAll(assets)));
+self.onactivate = (e) =>
+  e.waitUntil(
+    (async () => {
+      for (const key of await caches.keys())
+        if (
+          key.startsWith("kare-kapmaca-" + self.registration.scope + "-") &&
+          key !== cacheName
+        )
+          await caches.delete(key);
+      await clients.claim();
+    })(),
+  );
+self.onfetch = (e) => {
+  if (
+    e.request.method !== "GET" ||
+    !e.request.url.startsWith(self.registration.scope)
+  )
+    return;
+  e.respondWith(
+    caches
+      .open(cacheName)
+      .then(
+        async (c) =>
+          (await c.match(e.request, { ignoreSearch: true })) ||
+          fetch(e.request),
+      ),
+  );
+};
