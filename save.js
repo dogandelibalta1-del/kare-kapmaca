@@ -1,3 +1,4 @@
+import {collection} from "./rewards.js";
 const key = "kk-arena-v2";
 export function load(storage) {
   function read(k) {
@@ -23,7 +24,7 @@ export function load(storage) {
     taught: data.taught === true,
     nickname: typeof data.nickname === "string" ? data.nickname.trim().slice(0,16) || "Oyuncu" : "Oyuncu",
     avatar: count("avatar") < 10 ? count("avatar") : 0,
-    frame: count("frame") < 4 ? count("frame") : 0,
+    frame: count("frame") < 4 + collection(storage).count ? count("frame") : 0,
     goldBoxes: count("goldBoxes"),
     bombs: count("bombs"),
     traps: count("traps"),

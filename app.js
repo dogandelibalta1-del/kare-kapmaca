@@ -1,4 +1,5 @@
 import {mood, react} from "./mascot.js";
+import {setupDaily} from "./daily.js";
 import {setupProfile} from "./profile.js";
 import {valleyPaint, bevel, dressTable} from "./valley.js";
 import {resultCard} from "./results.js";
@@ -329,7 +330,7 @@ function persist() {
   $("warning").hidden = save(d, storage);
 }
 audio(d);
-setupProfile(d, persist);
+setupDaily(d, storage, persist, setupProfile(d, persist, storage));
 function later(fn, ms) {
   const epoch = token;
   const id = setTimeout(() => {

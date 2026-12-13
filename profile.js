@@ -1,3 +1,4 @@
+import {collection,prizes} from "./rewards.js";
 import {rival, realms} from "./regions.js";
 import {total, unlocked} from "./save.js";
 import {icon} from "./art.js";
@@ -17,7 +18,7 @@ export function achievements(d) {
 
 const frames = ["Altın","Buz","Ametist","Zümrüt"];
 const cup = '<img src="cup.webp" alt="">';
-function portrait(a,f) {
+export function portrait(a,f) {
   return `<span class="portrait rim${f}"><img alt="" src="${rival(a*10).image}"></span>`;
 }
 function stats(d) {
@@ -48,7 +49,7 @@ function trophies(d) {
     return `<div class="${won?'wonCup':''}">${cup}${name}<small>${won?'Kazanıldı':(i+1)*10+'. bölümü kazan'}</small></div>`;
   }).join('')+'</div>';
 }
-export function setupProfile(d,persist) {
+export function setupProfile(d,persist,storage) {
   const card=document.querySelector('#career'),button=document.querySelector('#profile');
   const get=q=>card.querySelector(q);
   function refresh(){
@@ -78,7 +79,7 @@ export function setupProfile(d,persist) {
     card.innerHTML=`<form><h3>Profilini düzenle</h3>
       <label>Oyuncu adı<input id="nickname" maxlength="16" required autocomplete="off" spellcheck="false"></label>
       <fieldset><legend>Avatar</legend><div class="faces">${realms.map(([,name],i)=>`<button type="button" data-avatar="${i}" aria-label="${name}">${portrait(i,frame)}</button>`).join('')}</div></fieldset>
-      <fieldset><legend>Çerçeve</legend><div class="rims">${frames.map((name,i)=>`<button type="button" data-frame="${i}">${portrait(avatar,i)}${name}</button>`).join('')}</div></fieldset>
+      <fieldset><legend>Çerçeve</legend><div class="rims">${frames.concat(prizes.slice(0,collection(storage).count)).map((name,i)=>`<button type="button" data-frame="${i}">${portrait(avatar,i)}${name}</button>`).join('')}</div></fieldset>
       <button type="button" id="discard">Vazgeç</button><button class="green" type="submit">Kaydet</button></form>`;
     const input=get('input');
     input.value=d.nickname;
@@ -107,4 +108,5 @@ export function setupProfile(d,persist) {
   }
   refresh();
   button.onclick=()=>show();
+  return refresh;
 }

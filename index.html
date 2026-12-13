@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="valley.css">
     <link rel="stylesheet" href="profile.css">
   <link rel="stylesheet" href="mascot.css">
+  <link rel="stylesheet" href="daily.css">
 </head>
   <body>
     <div id="intro" role="button" tabindex="0" aria-label="Kare Kapmaca açılışını geç">
@@ -38,6 +39,7 @@
         <h1><img src="logo.webp" alt="Kare Kapmaca"></h1>
         <button class="round" id="prefs" aria-label="Ayarlar"></button>
       </header>
+      <button id="daily" aria-label="Günlük ödüller"><img src="chest.svg" alt=""></button>
       <button id="focus"></button>
     </main>
     <main hidden id="gameScreen" class="valley">
@@ -89,6 +91,7 @@
       </footer>
     </main>
     <dialog id="matchup" aria-labelledby="arenaName"></dialog>
+    <dialog id="calendar" aria-label="Günlük ödüller"></dialog>
     <dialog id="career" aria-label="Oyuncu profili"></dialog>
     <dialog id="panel"></dialog>
     <aside hidden id="warning">

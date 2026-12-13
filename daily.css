@@ -1,0 +1,41 @@
+#daily{position:absolute;top:calc(82px + env(safe-area-inset-top));right:10px;width:54px;padding:0;border:none;background:none;box-shadow:none;filter:drop-shadow(0 3px 2px #26135688)}
+#daily img{display:block;width:100%}
+#daily.ready:after{content:"!";position:absolute;right:0;top:0;background:#e82548;color:white;font-size:14px;border-radius:50%;width:18px;line-height:18px;border:2px solid #fff79d}
+#calendar{width:min(94vw,406px);max-height:93dvh;padding:16px 10px;border-color:#ffdf64;background:radial-gradient(ellipse at top,#6959df,#30319a 55%,#19134e);text-align:center}
+#calendar h3{font-size:clamp(18px,5.5vw,25px);margin:4px 36px 8px}
+#calendar .profileClose{position:absolute;top:4px;right:5px;width:34px;height:34px;border-radius:50%;padding:0;background:linear-gradient(#ff9278,#df174b);border-color:#ffdaac;box-shadow:0 3px #991841;font-size:23px;line-height:1}
+.treasure{display:grid;place-items:center;position:relative;height:clamp(72px,17dvh,148px);isolation:isolate}
+.treasure:before{content:"";z-index:-1;position:absolute;height:135%;aspect-ratio:1;background:repeating-conic-gradient(#ffe89275 0deg 9deg,transparent 9deg 23deg);mask-image:radial-gradient(black,transparent 70%)}
+.treasure img{width:100%}
+.treasure>img{position:absolute;height:100%;object-fit:contain;filter:drop-shadow(0 0 12px #ffa43888)}
+.reveal>img{opacity:0}
+.treasure .portrait{width:clamp(58px,13dvh,106px)}
+.week{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto}
+.week>div{width:23%;display:grid;place-items:center;gap:5px;padding:6px 0;font-size:clamp(10px,3vw,13px);background:#16164e99;border-radius:13px;border:1px solid #898aff;color:#ebe7ff;position:relative}
+.week .portrait{width:clamp(35px,min(12vw,7dvh),55px)}
+.week .owned{background:#126479;border-color:#71ffee}
+.week .owned:after{content:"✓";position:absolute;right:1px;top:38%;background:#15975b;color:white;border:1px solid #abff77;border-radius:50%;width:16px}
+.week .today{background:linear-gradient(#ab4bd9,#542d9c);border:2px solid #ffd847;box-shadow:0 0 8px #ffa533aa;color:#fff7ae}
+#calendar small{display:block;font-size:13px;margin:6px auto;max-width:275px}
+#collect{width:86%;min-height:42px}
+.rim4{--rim:#ff4168;--edge:#8a103d;--gem:#ffe396}
+.rim5{--rim:#34f3fe;--edge:#1454ed;--gem:#b6fffc}
+.rim6{--rim:#b8fe43;--edge:#108a46;--gem:#ffef6c}
+.rim7{--rim:#ffa437;--edge:#d33174;--gem:#ff6483}
+.rim8{--rim:#e0fdff;--edge:#2154bc;--gem:#47f8f8}
+.rim9{--rim:#c680ff;--edge:#551bc3;--gem:#ff79ee}
+.rim10{--rim:#ffdc54;--edge:#b94a17;--gem:#ff3158}
+.portrait:is(.rim4,.rim5,.rim6,.rim7,.rim8,.rim9,.rim10){position:relative;background:repeating-conic-gradient(var(--rim) 0deg,#fff 16deg,var(--edge) 32deg,var(--rim) 45deg);border-width:2px;box-shadow:0 3px var(--edge),0 0 8px var(--rim)}
+.portrait:is(.rim4,.rim5,.rim6,.rim7,.rim8,.rim9,.rim10) img{width:86%;background:radial-gradient(var(--rim),var(--edge))}
+.portrait:is(.rim4,.rim5,.rim6,.rim7,.rim8,.rim9,.rim10):after{content:"";position:absolute;bottom:-6%;width:21%;aspect-ratio:1;transform:rotate(45deg);border:1px solid #ffed8c;border-radius:22%;background:linear-gradient(120deg,white,var(--gem) 50%,var(--edge))}
+.rim10:before{content:"";position:absolute;top:-14%;width:55%;height:28%;background:linear-gradient(#fffac2,#ffb500);clip-path:polygon(0 12%,30% 45%,50% 0,70% 45%,100% 12%,88% 100%,12% 100%)}
+@media(prefers-reduced-motion:no-preference){
+#daily.ready img{animation:chestRock 4s infinite}
+.reveal>img:first-child{clip-path:inset(0 0 50%);transform-origin:center;animation:lidLift .53s both}
+.reveal>img:nth-child(2){clip-path:inset(50% 0 0);animation:chestOpen .65s both}
+.reveal .portrait{animation:prizeRise .52s .35s both}
+@keyframes chestRock{0%,14%,100%{transform:none}4%,10%{transform:rotate(-9deg)}7%{transform:rotate(9deg)}}
+@keyframes lidLift{0%,26%{opacity:1;transform:none}67%{opacity:1;transform:translateY(-14%) rotateX(60deg);filter:brightness(1.6)}100%{opacity:0;transform:translateY(-32%) rotateX(106deg)}}
+@keyframes chestOpen{0%,47%{opacity:1;transform:none}100%{opacity:0;transform:translateY(16%);filter:brightness(2.5)}}
+@keyframes prizeRise{0%{opacity:0;transform:translateY(28px) scale(.3)}70%{opacity:1;transform:translateY(-5px) scale(1.1)}100%{transform:none}}
+}

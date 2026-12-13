@@ -114,3 +114,9 @@ Node test.js, Chromium mobil emülasyonunda mobile.py ve profile_test.py geçti.
 feature/mascot-reactions dalı, önbellek v2.13. mascot.js ve mascot.css 10 portrenin gözlerine ayrı hizalanan SVG ifadeler ve kısa hareketler ekler. app.js yalnızca tamamlanan kareleri değerlendirir. Çift yakalamada öncelik bomba, tuzak, altın ve normal kare sırasındadır. results.js galibiyet, beraberlik ve yenilgiyi rakibin bakış açısından gösterir. Yeniden başlatma eski tepkiyi temizler. Hareketi azalt ayarı açıkken yeni ifadeler sabit görünür. Puan ve bot mantığı değişmedi.
 
 Node test.js karma yakalamalar ve 100 bölümde ifade üretimi dahil geçti. Chromium mobil emülasyonunda çevrimdışı tam maç, 28 ekran ölçümü, dokunma, sürükleme ve final erişimi geçti. Ayrıca hızlı tepki değişimi, yeniden başlatma, azaltılmış hareket ve 10 portrede hizalama kontrol edildi. Fiziksel iPhone testi bekliyor.
+
+## 13 Aralık 2026 • Günlük sandık
+
+feature/daily-chests dalı, önbellek v2.14. Haritadaki chest.svg takvimi açar. daily.js ve daily.css sandık açılışını ve çerçeve seçimini yönetir. rewards.js cihazın yerel tarihine göre yedi ayrı gün için birer kalıcı çerçeve verir. Gün atlamak koleksiyonu sıfırlamaz. Yedinci ödülle koleksiyon biter. Ödüller kk-chests-v1 anahtarında tutulur. Mevcut profil seçimi save.js üzerinden korunur. Saat ileri alınırsa sunucusuz sistem bunu gerçek gün değişiminden ayıramaz. Cihaz verileri silinirse ödüller de silinir.
+
+Node test.js ile yinelenen ödül, tarih geri alma, yıl geçişi, atlanan gün, depolama hatası ve koleksiyon sonu kontrol edildi. Chromium mobil emülasyonunda mobile.py, profile_test.py ve daily_test.py geçti. Günler test kaydındaki son tarih değiştirilerek simüle edildi. Çevrimdışı yedi ödül, 320×480 genişlik kontrolü, profil seçimi ve yeniden yükleme doğrulandı. Fiziksel iPhone ve gerçek gece yarısı geçişi henüz denenmedi.

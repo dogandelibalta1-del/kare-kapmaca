@@ -225,3 +225,23 @@ for (const [boxes,bot,player] of [
 for(let n=0;n<100;n++) for(const kind of ["cheer","gold","sad","shock","worry","dizzy"])
   assert.doesNotMatch(expression(n,kind),/undefined|NaN/);
 console.log("PASS mascot moods, mixed captures, 100 arenas");
+
+import {claim,collection,localDay,available} from "./rewards.js";
+const rewards=new Map(), vault={getItem:k=>rewards.get(k),setItem:(k,v)=>rewards.set(k,v)};
+const day=localDay(new Date(2026,11,31,23,59));
+assert.equal(day+1,localDay(new Date(2027,0,1)));
+rewards.set("kk-chests-v1","bad");
+assert.equal(collection(vault).count,0);
+assert.equal(load(vault).frame,0);
+for(let i=0;i<7;i++){
+  const date=day+i*2;
+  assert.equal(claim(vault,date).count,i+1);
+  assert.equal(claim(vault,date),null);
+  assert.equal(claim(vault,date-1),null);
+  save({...career,frame:i+4},vault);
+  assert.equal(load(vault).frame,i+4);
+}
+assert.equal(available(collection(vault),day+30),false);
+assert.equal(claim(vault,day+30),null);
+assert.throws(()=>claim({getItem:()=>null,setItem:()=>{throw Error("quota")}}));
+console.log("PASS daily rewards, skipped days, clock rollback, completion and frame persistence");
