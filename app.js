@@ -1,3 +1,4 @@
+import {mood, react} from "./mascot.js";
 import {setupProfile} from "./profile.js";
 import {valleyPaint, bevel, dressTable} from "./valley.js";
 import {resultCard} from "./results.js";
@@ -339,6 +340,9 @@ function later(fn, ms) {
 }
 let streak = 0;
 function cancel() {
+  $("face").getAnimations().forEach(a => a.cancel());
+  $("face").querySelector("svg")?.remove();
+  delete $("face").dataset.mood;
   streak = 0;
   token++;
   pointer = null;
@@ -481,6 +485,7 @@ function move(id, who) {
     lastEvent = messages.join(" / ") + (r.stop ? " • Sıra değişti" : "");
     lastCaptured = r.captured;
     render(!hits.length);
+    react($("face"), lv, mood(who, hits), later);
 
     streak = combo.next;
     const target = $(who === 1 ? "pScore" : "bScore");

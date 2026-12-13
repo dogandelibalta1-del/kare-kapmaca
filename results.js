@@ -1,3 +1,4 @@
+import {expression} from "./mascot.js";
 import {rival, realms} from "./regions.js";
 import {icon} from "./art.js";
 
@@ -29,7 +30,7 @@ export function resultCard(game, stars, fresh, total) {
       <h3>${title}</h3>
       <div class="stage">
         ${stars?`<div class="trophy"><img src="cup.webp" alt="Altın kupa">${boss?`<b>${region+1}</b>`:""}</div>`:""}
-        <div class="reaction"><img src="${opponent.image}" alt="${opponent.name}"><span>${stars?'…':draw?'?!':'!'}</span></div>
+        <div class="reaction"><img src="${opponent.image}" alt="${opponent.name}">${expression(level,stars?"sad":draw?"worry":"cheer")}<span>${stars?'…':draw?'?!':'!'}</span></div>
       </div>
       ${medal}
     </div>

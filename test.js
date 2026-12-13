@@ -210,3 +210,18 @@ assert.equal(career.stars[0],3);
 assert(save(career,store));
 assert.deepEqual(load(store),career);
 console.log("PASS career migration, streaks, hazards, medals and persistence")
+
+import {mood, expression} from "./mascot.js";
+const mine = {revealed:{type:"bomb"}}, snare = {revealed:{type:"trap"}};
+assert.equal(mood(2,[]),"");
+for (const [boxes,bot,player] of [
+  [[{}],"cheer","worry"],[[{gold:true}],"gold","sad"],
+  [[snare,{gold:true}],"dizzy","cheer"],[[snare,mine],"shock","cheer"],
+  [[mine,{gold:true}],"shock","cheer"]
+]) {
+  assert.equal(mood(2,boxes),bot);
+  assert.equal(mood(1,boxes),player);
+}
+for(let n=0;n<100;n++) for(const kind of ["cheer","gold","sad","shock","worry","dizzy"])
+  assert.doesNotMatch(expression(n,kind),/undefined|NaN/);
+console.log("PASS mascot moods, mixed captures, 100 arenas");

@@ -1,0 +1,10 @@
+#bCard .face{position:absolute;right:5px;top:50%;translate:0 -51%;width:38px;height:38px;pointer-events:none;transform-origin:50% 80%}
+#bCard .face img{inset:0;transform:none;width:100%;height:100%}
+#bCard .face .emotion,.reaction .emotion{position:absolute;inset:0;width:100%;height:100%;translate:none;overflow:visible;filter:none;pointer-events:none}
+#bCard [data-mood="gold"] img{filter:drop-shadow(0 0 4px #fff477)}
+@media(max-width:360px),(max-height:520px){#bCard .face{width:28px;height:28px;right:3px}}
+@media(prefers-reduced-motion:no-preference){
+  .tear{animation:tearDrop .68s ease-in both}
+  .reaction .tear{animation-duration:1.2s;animation-iteration-count:2}
+  @keyframes tearDrop{from{opacity:0;transform:scale(.4)}35%{opacity:1;transform:translateY(4px)}90%{opacity:1}to{opacity:0;transform:translateY(57px)}}
+}

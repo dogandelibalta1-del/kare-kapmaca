@@ -108,3 +108,9 @@ Node kural testleri ve Chromium mobil emülasyonunda çevrimdışı tam maç, s�
 feature/career dalı, önbellek v2.12. Haritada sol üstteki portre profile açılır. profile.js ve profile.css ad, 10 avatar, 4 çerçeve, 12 istatistik, 7 rozet ve 10 bölge kupasını gösterir. save.js mevcut yerel kaydı korur. Kupalar final yıldızlarından hesaplanır. Altın kare, rakibin tetiklediği bomba ve tuzak, galibiyet serileri ve tek tur rekoru eski kayıtlarda bulunmadığı için bu sürümle sayılmaya başlar. app.js son hamleyi de rekora dahil eder.
 
 Node test.js, Chromium mobil emülasyonunda mobile.py ve profile_test.py geçti. Çevrimdışı tam maç, dokunma, sürükleme, yeniden başlatma, 28 ekran ölçümü, eski kayıttan profil oluşturma, sekmeler, düzenleme, vazgeçme, yeniden yükleme ve haritaya dönüş kontrol edildi. Tarayıcı testleri localhost üzerinde 8066 portunu kullanır. Sırada fiziksel iPhone Safari'de klavye açıkken ad düzenleme ve kaydırma kontrolü var.
+
+## 13 Aralık 2026 • Maskot tepkileri
+
+feature/mascot-reactions dalı, önbellek v2.13. mascot.js ve mascot.css 10 portrenin gözlerine ayrı hizalanan SVG ifadeler ve kısa hareketler ekler. app.js yalnızca tamamlanan kareleri değerlendirir. Çift yakalamada öncelik bomba, tuzak, altın ve normal kare sırasındadır. results.js galibiyet, beraberlik ve yenilgiyi rakibin bakış açısından gösterir. Yeniden başlatma eski tepkiyi temizler. Hareketi azalt ayarı açıkken yeni ifadeler sabit görünür. Puan ve bot mantığı değişmedi.
+
+Node test.js karma yakalamalar ve 100 bölümde ifade üretimi dahil geçti. Chromium mobil emülasyonunda çevrimdışı tam maç, 28 ekran ölçümü, dokunma, sürükleme ve final erişimi geçti. Ayrıca hızlı tepki değişimi, yeniden başlatma, azaltılmış hareket ve 10 portrede hizalama kontrol edildi. Fiziksel iPhone testi bekliyor.
