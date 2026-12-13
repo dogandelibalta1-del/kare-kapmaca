@@ -1,3 +1,4 @@
+import {rival} from "./regions.js";
 import { icon } from "./art.js";
 import { names } from "./levels.js";
 import { regions } from "./map.js";
@@ -14,6 +15,7 @@ function miniature({w,h,boxes}) {
 
 export function preview(game, best, onPlay) {
   const {level,limits,boxes} = game;
+  const opponent = rival(level);
   const card = document.getElementById('matchup');
   const final = (level+1)%10 === 0;
   const stars = [1,2,3].map(n => `<span class="${n>best?'empty':''}">${icon('gold')}</span>`).join('');
@@ -26,7 +28,7 @@ export function preview(game, best, onPlay) {
     <div class="best" aria-label="En iyi sonuç ${best} yıldız">${stars}</div>
     <div class="versus">
       <div>${miniature(game)}<strong>${boxes.length} kare</strong></div>
-      <div><img src="rival.webp" alt=""><strong>Rakip · Bot</strong></div>
+      <div><img src="${opponent.image}" alt=""><strong>Rakip · ${opponent.name}</strong></div>
     </div>
     <div class="allowances">
       <span>${icon("bomb")}${limits.bomb} bomba</span>

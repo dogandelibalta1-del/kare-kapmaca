@@ -64,3 +64,9 @@ Node kural ve seri testleri, Chromium mobil emülasyonunda çevrimdışı maç v
 feature/arena-preview dalı. Harita ve sonraki bölüm düğmesi preview.js kartını açar. Kart gerçek arena şeklini, altın konumlarını, en iyi yıldızları ve hakları gösterir. Oyna aynı maç nesnesini yerleşime taşır. Tekrar oynama doğrudan yeni kurulumla başlar. rival.webp karşılaşmada ve skorda kullanılan özgün robot görselidir. Önbellek v2.4.
 
 Node testleri ve Chromium çevrimdışı maç testi geçti. mobile.py sonuç penceresini artık kimliğiyle seçiyor. 28 oyun ekranı ölçümü geçti. Ek tarayıcı denemesinde tüm bölümler açık ve ikişer yıldızlı kayıtla 100 kartın hücre sayısı, yıldız görünümü ve altın konumları karşılaştırıldı. İlk ve son kart mobil ölçülerde incelendi. Fiziksel iPhone denemesi bekliyor.
+
+## 13 Aralık 2026 • Hareketli bölgeler ve rakipler
+
+feature/regions dalında regions.js bölge adlarını, rakip portrelerini ve dekor seçimini yönetiyor. regions.css görünür bölümlere özgü kelebek, yaprak, kum, kristal parıltısı, kar, ateş böceği, köz, bulut, taç yaprak ve altın parıltı efektlerini içeriyor. Hareketi azalt seçeneğinde ortam efektleri kapanır. İlk robot Kıvılcım adını aldı. Diğer portreler rivals dizininde. Her on bölüm aynı rakibi paylaşır. Karakterler bot kararlarını etkilemez. Önbellek v2.5.
+
+İlk yerel yüklemede map.js içindeki hatalı ifade düzeltildi. Node kural testleri ve Chromium mobil emülasyonunda çevrimdışı maç, yeniden başlatma ve 28 ekran kontrolü geçti. Ek çevrimdışı tarayıcı denemesinde test kaydıyla 100 bölüm gezildi. Harita, kart ve skor portreleri eşleşti, 10 farklı karakter yüklendi. İlk ve son bölge incelendi, hareket azaltma denendi. Fiziksel cihazda pil tüketimi ve kare hızı ölçülmedi.

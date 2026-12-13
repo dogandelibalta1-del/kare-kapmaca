@@ -1,3 +1,4 @@
+import {rival} from "./regions.js";
 import { preview as matchup } from "./preview.js";
 import * as E from "./engine.js";
 import { choose } from "./ai.js";
@@ -205,12 +206,12 @@ function render(skipBoard = false) {
         ? "Zafer!"
         : s.score[1] === s.score[2]
           ? "Berabere"
-          : "Bot kazandı"
+          : rival(lv).name + " kazandı"
       : s.turn === 1
         ? "Sıra sende"
         : preview >= 0
           ? "Bot hamlesini çiziyor"
-          : "Bot düşünüyor";
+          : rival(lv).name + " düşünüyor";
   $("status").style.color = setup
     ? "#f6d27c"
     : s.turn === 1
@@ -363,6 +364,9 @@ function enter(n, prepared) {
   cancel();
   $("rules").disabled = false;
   lv = n;
+  const opponent = rival(n);
+  $("rivalName").textContent = opponent.name;
+  $("bCard").querySelector("img").src = opponent.image;
   s = prepared ?? E.make(n);
   preview = lastMove = lastBot = -1;
   lastCaptured = [];
@@ -422,7 +426,7 @@ function bot() {
     if (epoch !== token || s.done || s.turn !== 2) return;
     preview = i;
     svg.insertAdjacentHTML("beforeend", line(s.edges[i], 'class="preview"'));
-    $("status").textContent = "Bot çizgiyi seçti";
+    $("status").textContent = rival(lv).name + " çizgiyi seçti";
     later(() => {
       preview = -1;
       move(i, 2);
@@ -483,7 +487,7 @@ function move(id, who) {
       const badge = document.createElement("div");
       const anchor = $("status").getBoundingClientRect();
       badge.className = "fx combo" + (who === 2 ? " rival" : "");
-      badge.textContent = (who === 1 ? combo.title : "Bot serisi") + " · " + combo.count + " kare";
+      badge.textContent = (who === 1 ? combo.title : rival(lv).name + " serisi") + " · " + combo.count + " kare";
       badge.style.left = (anchor.left + anchor.width / 2 - base.left) + "px";
       badge.style.top = (anchor.top + anchor.height / 2 - base.top) + "px";
       screen.append(badge);
@@ -575,7 +579,7 @@ function finish(stars, old) {
           ? "Zafer!"
           : s.score[1] === s.score[2]
             ? "Berabere"
-            : "Bot kazandı") +
+            : rival(lv).name + " kazandı") +
       "</h3>" +
       (stars
         ? '<div class="reward">' +
@@ -600,7 +604,7 @@ function finish(stars, old) {
         : fresh
           ? "<p>Bölüm " + (lv + 2) + " açıldı!</p>"
           : "") +
-      "<table><tr><th></th><th>Sen</th><th>Bot</th></tr>" +
+      "<table><tr><th></th><th>Sen</th><th>" + rival(lv).name + "</th></tr>" +
       table +
       "</table>" +
       (stars && !final

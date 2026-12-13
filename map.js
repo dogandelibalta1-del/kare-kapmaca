@@ -1,17 +1,7 @@
+import {realms, scenery, observeRegions} from "./regions.js";
 import { icon } from "./art.js";
 import { total, unlocked } from "./save.js";
-export const regions = [
-  "Başlangıç Vadisi",
-  "Yeşil Orman",
-  "Altın Çöl",
-  "Kristal Mağaraları",
-  "Buz Diyarı",
-  "Gizemli Bataklık",
-  "Volkan Vadisi",
-  "Gökyüzü Adaları",
-  "Kraliyet Toprakları",
-  "Büyük Kale",
-];
+export const regions = realms.map(([name])=>name);
 export function map(d, enter) {
   const world = document.querySelector("#world"),
     open = unlocked(d);
@@ -90,12 +80,14 @@ export function map(d, enter) {
         )
         .join("") +
       "</svg>" +
+      scenery(r) +
       nodes +
       "<h2>" +
       regions[r] +
       "</h2>";
     world.append(zone);
   }
+  observeRegions(world);
   world.onclick = (e) => {
     const el = e.target.closest("button");
     if (el && !el.disabled) enter(+el.dataset.level);
