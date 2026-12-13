@@ -1,3 +1,4 @@
+import {setupProfile} from "./profile.js";
 import {valleyPaint, bevel, dressTable} from "./valley.js";
 import {resultCard} from "./results.js";
 import {rival} from "./regions.js";
@@ -327,6 +328,7 @@ function persist() {
   $("warning").hidden = save(d, storage);
 }
 audio(d);
+setupProfile(d, persist);
 function later(fn, ms) {
   const epoch = token;
   const id = setTimeout(() => {
@@ -457,6 +459,8 @@ function move(id, who) {
   if (who === 2) lastBot = id;
   sound("line");
   board();
+  const combo = chain(streak, r.captured.length, r.stop);
+  if (who === 1) s.bestTurn = Math.max(s.bestTurn || 0, combo.count);
   const old = unlocked(d),
     stars = s.done ? record(d, s) : 0;
   if (s.done) {
@@ -477,7 +481,7 @@ function move(id, who) {
     lastEvent = messages.join(" / ") + (r.stop ? " • Sıra değişti" : "");
     lastCaptured = r.captured;
     render(!hits.length);
-    const combo = chain(streak, hits.length, r.stop);
+
     streak = combo.next;
     const target = $(who === 1 ? "pScore" : "bScore");
     const screen = $("gameScreen");

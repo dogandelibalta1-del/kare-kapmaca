@@ -102,3 +102,9 @@ feature/findik dalında açılış ve ilk 10 bölümün robotu yerine yeşil ful
 feature/realm-tables dalı. 11–100 için dokuz ayrı WebP çerçevesi frames dizininde. valley.js ve valley.css bölgeye göre zemin, karo, metal kenar, düğme ve çizgi kılavuz renklerini seçer. Çerçeve dokuz dilime ayrılarak ölçeklenir. Büyük tahtalarda kenar kalınlığı azalır. İlk vadi korunur. Önbellek v2.11.
 
 Node kural testleri ve Chromium mobil emülasyonunda çevrimdışı tam maç, sürükleme, dokunma, yeniden başlatma ve 28 ekran ölçümü geçti. Ek kontrol 320×568 boyutunda açılıştan sonra 100 bölümde tüm kenar orta noktalarının doğru kenarı seçtiğini ve çerçevenin dokunmayı engellemediğini doğruladı. Dokuz final ekranı çevrimdışı incelendi. [Masa karşılaştırması](docs/boards.webp). Fiziksel cihaz testi yapılmadı.
+
+## 13 Aralık 2026 • Oyuncu profili ve kariyer
+
+feature/career dalı, önbellek v2.12. Haritada sol üstteki portre profile açılır. profile.js ve profile.css ad, 10 avatar, 4 çerçeve, 12 istatistik, 7 rozet ve 10 bölge kupasını gösterir. save.js mevcut yerel kaydı korur. Kupalar final yıldızlarından hesaplanır. Altın kare, rakibin tetiklediği bomba ve tuzak, galibiyet serileri ve tek tur rekoru eski kayıtlarda bulunmadığı için bu sürümle sayılmaya başlar. app.js son hamleyi de rekora dahil eder.
+
+Node test.js, Chromium mobil emülasyonunda mobile.py ve profile_test.py geçti. Çevrimdışı tam maç, dokunma, sürükleme, yeniden başlatma, 28 ekran ölçümü, eski kayıttan profil oluşturma, sekmeler, düzenleme, vazgeçme, yeniden yükleme ve haritaya dönüş kontrol edildi. Tarayıcı testleri localhost üzerinde 8066 portunu kullanır. Sırada fiziksel iPhone Safari'de klavye açıkken ad düzenleme ve kaydırma kontrolü var.

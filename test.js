@@ -184,3 +184,29 @@ assert.equal(chain(5,2,false).title,"Karelerin Kralı!");
 assert.equal(chain(4,0,false).next,0);
 assert.equal(chain(4,2,true).next,0);
 console.log("PASS: streak milestones, double capture, turnover and hazard reset");
+
+import { achievements } from "./profile.js";
+const legacy = load({"getItem":k=>k==="kk-strategy-v1"?"[3]":null});
+assert.equal(legacy.earlier,true);
+assert.equal(achievements(legacy)[0][2],1);
+assert.equal(legacy.games,0);
+const career = load(null);
+const round = {score:[0,1,-3],bestTurn:6,boxes:[
+ ...Array.from({length:12},()=>({v:1,gold:true})),
+ {v:2,revealed:{type:"bomb"}},{v:2,revealed:{type:"trap"}},
+ {v:1,revealed:{type:"bomb"}}
+]};
+for(let level=0;level<100;level++) record(career,{...round,level});
+assert.equal(career.bombs,100);
+assert.equal(career.traps,100);
+assert.equal(career.goldBoxes,1200);
+assert.equal(career.bestTurn,6);
+assert.equal(career.run,100);
+assert(achievements(career).every(([, ,n,max])=>n>=max));
+record(career,{...round,level:0,score:[0,4,4]});
+assert.equal(career.run,0);
+assert.equal(career.bestRun,100);
+assert.equal(career.stars[0],3);
+assert(save(career,store));
+assert.deepEqual(load(store),career);
+console.log("PASS career migration, streaks, hazards, medals and persistence")

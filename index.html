@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="regions.css">
     <link rel="stylesheet" href="results.css">
     <link rel="stylesheet" href="valley.css">
+    <link rel="stylesheet" href="profile.css">
 </head>
   <body>
     <div id="intro" role="button" tabindex="0" aria-label="Kare Kapmaca açılışını geç">
@@ -32,7 +33,7 @@
     <main id="home" inert>
       <div id="scroll"><div id="world"></div></div>
       <header>
-        <b id="total"></b>
+        <div class="identity"><button id="profile" aria-label="Oyuncu profili"></button><b id="total"></b></div>
         <h1><img src="logo.webp" alt="Kare Kapmaca"></h1>
         <button class="round" id="prefs" aria-label="Ayarlar"></button>
       </header>
@@ -87,6 +88,7 @@
       </footer>
     </main>
     <dialog id="matchup" aria-labelledby="arenaName"></dialog>
+    <dialog id="career" aria-label="Oyuncu profili"></dialog>
     <dialog id="panel"></dialog>
     <aside hidden id="warning">
       Kayıt yapılamadı. Tarayıcı depolamasını kontrol et.

@@ -1,0 +1,53 @@
+.identity{display:grid;justify-items:center;gap:2px}
+#profile,.profileEdit,#career fieldset button{padding:0;margin:0;background:none;border:none;box-shadow:none}
+#profile{border-radius:50%}
+.identity #total{font-size:13px;min-width:61px;padding:0 6px 0 2px}
+.identity #total svg{width:20px;height:20px}
+.portrait{display:grid;place-items:center;width:48px;aspect-ratio:1;border:3px solid var(--rim);border-radius:50%;background:radial-gradient(#61c7ff,#23439e);box-shadow:inset 0 0 0 2px #19256190,0 3px var(--edge),0 5px 5px #10123866}
+.rim0{--rim:#ffe675;--edge:#be621a}
+.rim1{--rim:#b3f9ff;--edge:#229add}
+.rim2{--rim:#efacff;--edge:#8c37d9}
+.rim3{--rim:#70ffac;--edge:#09987f}
+.portrait img{width:98%;border-radius:50%}
+#career{padding:0;border-color:#ffd878;background:linear-gradient(#495dc4,#201950);width:min(95%,410px);max-height:92dvh}
+#career::backdrop{background:#060f38bc;backdrop-filter:blur(4px)}
+.profileHead{position:relative;background:linear-gradient(#142d7166,#193377ee),url(valley.webp) center 23%/cover;padding:15px 12px 9px}
+#career .profileClose{position:absolute;right:8px;top:7px;border-radius:50%;width:36px;height:36px;font-size:25px;line-height:1;padding:0;background:linear-gradient(#ff8f83,#d91146);border-color:#ffdaa1;box-shadow:0 3px #a50c45}
+.profileEdit{display:flex;gap:13px;align-items:center;text-align:left;color:white;max-width:calc(100% - 46px)}
+.profileEdit .portrait{width:65px;flex:none}
+.profileEdit strong{font-size:21px;overflow-wrap:anywhere}
+.profileEdit small{color:#ffeda6}
+.levelTag{margin-top:10px;font-size:15px;text-shadow:0 2px #0b1853}
+.levelTag svg{width:21px}
+.careerTabs{display:flex;gap:4px;padding:7px;background:#171753}
+#career .careerTabs button{flex:1;white-space:nowrap;margin:0;padding:9px 1px;font-size:clamp(11px,3.45vw,14px);background:#343790;box-shadow:none;border:1px solid #887ddd;border-radius:11px}
+#career .careerTabs [aria-pressed=true]{background:linear-gradient(#ffe36e,#ff9f1c);color:#602d17;border-color:#fff4af;text-shadow:0 1px #ffec99}
+.profileBody{padding:10px;max-height:calc(91dvh - 195px);overflow-y:auto;overscroll-behavior:contain}
+.profileBody dl{margin:0;display:grid;gap:5px;grid-template-columns:1fr 1fr}
+.profileBody dl div,.badgeRow,.cabinet div{background:linear-gradient(#16236ca6,#101549a6);border-radius:13px;box-shadow:inset 0 1px #ffffff1c}
+.profileBody dl div{padding:7px 3px;display:flex;flex-direction:column-reverse;justify-content:center;gap:1px}
+.profileBody dt{font-size:12px;color:#cfe4ff}
+.profileBody dd{font-size:21px;color:#fff2a9;margin:0}
+.profileBody>small{padding-top:6px;font-size:11px}
+.badgeRow{display:flex;gap:10px;align-items:center;padding:9px;text-align:left;margin-bottom:6px;font-size:14px}
+.badgeRow div{flex:1}
+.badgeRow small{font-size:11px}
+.badgeRow b{font-size:12px;color:#fff2a9}
+.badgeRow progress{width:100%;height:9px;accent-color:#a8ec32}
+.medallion{display:grid;place-items:center;border-radius:50%;width:42px;height:42px;border:3px solid #ffe471;background:linear-gradient(#7c5aff,#3f1682);color:#ffda35;font-size:12px;filter:grayscale(1)}
+.medallion img{width:27px}
+.earnedBadge .medallion{filter:drop-shadow(0 0 4px #ffef7499)}
+.earnedBadge b{color:#baff59;font-size:21px}
+.cabinet{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
+.cabinet div{padding:9px 0}
+.cabinet img{width:54px;display:block;margin:0 auto 5px;filter:grayscale(1);opacity:.48}
+.cabinet .wonCup img{filter:drop-shadow(0 0 8px #feb72880);opacity:1}
+.wonCup small{color:#ffe675}
+#career form{padding:16px 10px}
+#career input{display:block;width:90%;padding:10px;border-radius:12px;font:inherit;font-size:16px;background:#16184d;color:white;user-select:text;border:2px solid #8de7ff;text-align:center;margin:6px auto}
+#career fieldset{border:0;margin:10px 0 14px;padding:5px;min-width:0}
+.faces,.rims{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 4px}
+.rims{grid-template-columns:repeat(4,1fr)}
+#career fieldset button{font-size:12px;border-radius:10px;padding:4px 0}
+#career fieldset [aria-pressed=true]{background:#5259b3;outline:2px solid #fff298}
+#career fieldset .portrait{width:min(12vw,51px);margin:0 auto 5px}

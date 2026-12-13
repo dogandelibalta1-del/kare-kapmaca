@@ -21,6 +21,16 @@ export function load(storage) {
     music: data.music === true,
     haptic: data.haptic === true,
     taught: data.taught === true,
+    nickname: typeof data.nickname === "string" ? data.nickname.trim().slice(0,16) || "Oyuncu" : "Oyuncu",
+    avatar: count("avatar") < 10 ? count("avatar") : 0,
+    frame: count("frame") < 4 ? count("frame") : 0,
+    goldBoxes: count("goldBoxes"),
+    bombs: count("bombs"),
+    traps: count("traps"),
+    run: count("run"),
+    bestRun: count("bestRun"),
+    bestTurn: count("bestTurn"),
+    earlier: data.earlier === true || (data.bestTurn === undefined && (count("games")>0 || stars.some(Boolean))),
     games: count("games"),
     wins: count("wins"),
     draws: count("draws"),
@@ -58,6 +68,15 @@ export function record(d, s) {
   const count = s.boxes.filter((b) => b.v === 1).length,
     diff = s.score[1] - s.score[2],
     stars = grade(diff, count, s.boxes.length);
+  d.run = diff > 0 ? d.run + 1 : 0;
+  d.bestRun = Math.max(d.bestRun, d.run);
+  d.bestTurn = Math.max(d.bestTurn, s.bestTurn || 0);
+  for (const box of s.boxes) {
+    if (box.v === 1 && box.gold) d.goldBoxes++;
+    if (box.v !== 2) continue;
+    if (box.revealed?.type === "bomb") d.bombs++;
+    if (box.revealed?.type === "trap") d.traps++;
+  }
   d.games++;
   d.boxes += count;
   d.wins += +(diff > 0);
