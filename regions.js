@@ -1,6 +1,6 @@
 // Cosmetic themes only. No level-dependent AI parameters.
 export const realms = [
-  ["Başlangıç Vadisi", "Kıvılcım", "butterfly"],
+  ["Başlangıç Vadisi", "Fındık", "butterfly"],
   ["Yeşil Orman", "Kurnaz", "leaf"],
   ["Altın Çöl", "Sahra", "sand"],
   ["Kristal Mağaraları", "Kristal", "glint"],
@@ -16,7 +16,7 @@ export function rival(level) {
   const region = Math.floor(level / 10);
   return {
     name: realms[region][1],
-    image: region ? `rivals/${region}.webp` : "rival.webp",
+    image: region ? `rivals/${region}.webp` : "rivals/findik.webp",
   };
 }
 

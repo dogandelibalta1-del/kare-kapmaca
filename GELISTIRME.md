@@ -92,3 +92,7 @@ Chromium emülasyonunda otomatik geçiş, çevrimdışı açılış, üç ekran 
 feature/valley-board dalı yalnız 1–10. bölümlerde wood.webp çerçevesi, valley.css görünümü ve valley.js SVG süslemelerini kullanır. Önbellek v2.9. Puanlama, dokunma hesapları ve kayıt biçimi değişmedi.
 
 Node testleri, Chromium mobil emülasyonunda çevrimdışı tam maç ve 28 ekran kontrolü geçti. 355×725 ölçüsünde 1, 9, 10 ve 11. bölümlerde tahta ölçüsü ve koordinat dönüşümü karşılaştırıldı. Bomba simgesine taşan inci vurgusu düzeltildi ve yerleşim tekrar incelendi. Fiziksel iPhone kontrolü yapılmadı. [9. bölüm](docs/valley-board.png)
+
+## 13 Aralık 2026 • Fındık
+
+feature/findik dalında açılış ve ilk 10 bölümün robotu yerine yeşil fularlı sincap Fındık eklendi. rivals/findik.webp önbellek v2.10 içinde. Node kural testleri geçti. Chromium mobil emülasyonunda çevrimdışı açılış ve 1–11. bölümlerin harita, önizleme, skor ve sonuç karakterleri kontrol edildi. Kurnaz 11. bölümde devralıyor.
