@@ -140,3 +140,11 @@ Node test.js, Chromium mobil emülasyonunda mobile.py, profile_test.py, daily_te
 feature/verified-matches, önbellek v2.17. engine.js maç başındaki yerleşimleri ve geçerli hamleleri yalnızca maç süresince bellekte tutar. Maç sonunda aynı geometri ve yerleşimlerle hamleler tekrar uygulanır. Sıra, haklar, sahiplik, açığa çıkan öğeler, altın kareler, çizgiler ve skor kontrol edilir. app.js doğrulanmış sonuçtan yıldızları, kariyeri ve görevleri günceller. Hata durumunda önceki ilerleme korunur. Doğrulama geçmişi bota veya bir sunucuya gönderilmez. Bu kontrol değiştirilmiş istemciye karşı kesin güvence vermez.
 
 Node test.js içinde 100 maçın tekrar hesaplanması, 10.000 bot yerleşimi, değiştirilmiş sonuç, erken bitiş ve yinelenen kayıt kontrolleri geçti. Ayrıca 100 bölümde toplam 1.000 rastgele hamle sırasıyla skor ve en iyi tur eşleşti. Test ortamında doğrulama medyanı 0,095 ms, yüzde 95 değeri 3,25 ms ölçüldü. Bunlar telefon ölçümü değildir. Chromium mobil emülasyonunda çevrimdışı tam maç, 28 ekran ölçümü ve yeniden başlatma geçti. Fiziksel iPhone testi bekliyor.
+
+## 14 Aralık 2026 • İlk beş bölümde hamle yardımı
+
+feature/easy-opening, önbellek v2.18. coach.js oyuncunun bildiği tahta ve kendi yerleşimlerinden bir hamle önerir. Botun gizli öğeleri kullanılmaz. Oyuncu sarı kesikli çizgiyi izleyebilir veya yardımı kapatabilir. Seçim oturum boyunca geçerlidir. 6–100 arasında ipucu yoktur. Bot, puanlar, haritalar ve haklar korunmuştur.
+
+node opening_test.js 300 her bölüm ve strateji için aynı 300 başlangıç tohumunu kullanır. Sütunlar bölüm, örnek sayısı, fırsatçı, öneriyi izleyen, temkinli, öneriyi izleyen galibiyet sayılarıdır. İki öneri sütunu aynı deneyi tekrarlar. İlk beşte fırsatçı 248/1500, temkinli 546/1500, öneri 729/1500 kazandı. 6. bölümde öneri devre dışı olduğundan sonuçlar sırasıyla 54/300 ve 93/300 olarak aynı kaldı. Gerçek oyuncu kazanma oranı ölçülmedi.
+
+Node test.js, çevrimdışı tam maç ve 28 ekran ölçümü geçti. 320×480 emülasyonda 5. bölümde yardımı açma, kapama, dokunma, rakip sırasında gizleme ve 6. bölümde kaldırma kontrol edildi. İlk denemede geçici bot önizlemesi zaman aşımına uğradı, dokunma sonrası durumu da izleyen tekrarda geçti. Fiziksel iPhone ve yeni oyuncu denemeleri bekliyor.

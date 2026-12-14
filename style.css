@@ -702,3 +702,7 @@ section:last-child .road {
 @keyframes rays{to{transform:rotate(90deg)}}
 @media(max-width:620px){#intro:before{mask-image:none}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
+#coach{height:clamp(34px,6dvh,46px);padding:0 16px;font-size:14px;border-radius:18px}
+#coach[aria-pressed=true]{background:linear-gradient(#fff393,#ffb218);border-color:#fff3a6;color:#603207;text-shadow:0 1px #fff5ac;box-shadow:0 4px #a96111}
+.tipEdge{stroke:#ffe767;stroke-width:3.8;stroke-linecap:round;stroke-dasharray:4 4;filter:drop-shadow(0 0 2px #ff9a00)}
+@media(prefers-reduced-motion:no-preference){.tipEdge{animation:hintFlow 1s linear infinite}@keyframes hintFlow{to{stroke-dashoffset:-8}}}

@@ -297,3 +297,22 @@ start(incomplete,true);
 incomplete.done=true;
 assert.equal(verifiedResult(incomplete,3),null);
 console.log("PASS 100 verified replays, mismatched results, incomplete and duplicate submission");
+
+import {suggest,guided} from "./coach.js";
+for(let level=0;level<100;level++){
+  const state=make(level);
+  assert.equal(suggest(state),null);
+  start(state);
+  assert.equal(guided(state),level<5);
+  if(level>=5){assert.equal(suggest(state),null);continue}
+  const hidden=state.boxes.map(b=>({...b,items:new Proxy(b.items,{
+    get(arr,id){assert.notEqual(id,"2");return arr[id]}
+  })}));
+  const tip=suggest({...state,boxes:hidden});
+  assert(!state.edges[tip.id].v);
+  apply(state,tip.id,1);
+  assert.equal(suggest(state),null);
+  state.done=true;
+  assert.equal(guided(state),false);
+}
+console.log("PASS hints limited to levels 1–5 and player view");

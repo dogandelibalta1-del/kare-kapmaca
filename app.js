@@ -1,3 +1,4 @@
+import {guided,suggest} from "./coach.js";
 import {openVault} from "./vault.js";
 import {mood, react} from "./mascot.js";
 import {setupMissions,completed} from "./missions.js";
@@ -181,6 +182,27 @@ function board() {
   lastMove = -1;
   lastCaptured = [];
 }
+let coaching=true;
+function showTip(){
+  const button=$("coach");
+  button.hidden=!guided(s);
+  if(button.hidden)return;
+  button.textContent=coaching?"İpucu açık":"İpucu kapalı";
+  button.setAttribute("aria-pressed",coaching);
+  svg.querySelector(".tipEdge")?.remove();
+  if(!coaching || s.turn!==1)return;
+  const tip=suggest(s);
+  if(!tip)return;
+  const [x,y,X,Y]=ep(s.edges[tip.id]);
+  const dx=(X-x)*.16,dy=(Y-y)*.16;
+  svg.insertAdjacentHTML("beforeend",`<path class="tipEdge" d="M${x+dx} ${y+dy} L${X-dx} ${Y-dy}"/>`);
+  $("event").textContent=tip.text;
+}
+$("coach").onclick=()=>{
+  coaching=!coaching;
+  $("event").textContent=lastEvent||"Boş çizgiye dokun veya iki noktayı birleştir.";
+  showTip();
+};
 function render(skipBoard = false) {
   $("level").textContent = "Bölüm " + (lv + 1) + " · " + names[lv];
   $("meta").textContent =
@@ -227,6 +249,7 @@ function render(skipBoard = false) {
       ? "Bir yetenek seç, ardından bir kareye dokun."
       : "Boş çizgiye dokun veya iki noktayı birleştir.");
   if (!skipBoard) board();
+  showTip();
 }
 function point(e) {
   let p = svg.createSVGPoint();
