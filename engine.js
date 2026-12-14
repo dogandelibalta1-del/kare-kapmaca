@@ -184,6 +184,7 @@ function start(s, audit=false) {
 }
 function view(s) {
   return {
+    level: s.level,
     edges: s.edges,
     boxes: s.boxes.map(({ a, v, gold, items }) => ({
       a,

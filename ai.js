@@ -6,8 +6,9 @@ export function choose(s) {
     rand = (a) => a[Math.floor(Math.random() * a.length)];
   if (!free.length) return -1;
 
+  const beginner = Number.isInteger(s.level) && s.level >= 0 && s.level < 5;
   // Evaluate score difference from the bot's perspective. Known hazards only.
-  if (free.length <= 12) {
+  if (free.length <= (beginner ? 4 : 12)) {
     const masks = boxes.map(() => 0);
     free.forEach((id, i) => {
       for (const k of edges[id].b) masks[k] |= 1 << i;
@@ -55,6 +56,15 @@ export function choose(s) {
           .reduce((a, k) => a + weight(k) - (boxes[k].mine ? 0.15 : 0), 0),
       max = Math.max(...cap.map(n));
     return rand(cap.filter((i) => n(i) === max));
+  }
+  if (beginner) {
+    // Look at one nearby box at a time. Early opponents tend to extend
+    // outlines, without checking both neighbours for long chains.
+    const local = free.filter(i => edges[i].b.some(k => c[k] < 2));
+    if (local.length) return rand(local);
+    const cost = i => edges[i].b.reduce((sum,k) => sum + weight(k),0);
+    const least = Math.min(...free.map(cost));
+    return rand(free.filter(i => cost(i) === least));
   }
   const safe = free.filter((i) => edges[i].b.every((k) => c[k] < 2));
   if (safe.length) {

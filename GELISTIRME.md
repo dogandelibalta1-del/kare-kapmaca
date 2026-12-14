@@ -148,3 +148,10 @@ feature/easy-opening, önbellek v2.18. coach.js oyuncunun bildiği tahta ve kend
 node opening_test.js 300 her bölüm ve strateji için aynı 300 başlangıç tohumunu kullanır. Sütunlar bölüm, örnek sayısı, fırsatçı, öneriyi izleyen, temkinli, öneriyi izleyen galibiyet sayılarıdır. İki öneri sütunu aynı deneyi tekrarlar. İlk beşte fırsatçı 248/1500, temkinli 546/1500, öneri 729/1500 kazandı. 6. bölümde öneri devre dışı olduğundan sonuçlar sırasıyla 54/300 ve 93/300 olarak aynı kaldı. Gerçek oyuncu kazanma oranı ölçülmedi.
 
 Node test.js, çevrimdışı tam maç ve 28 ekran ölçümü geçti. 320×480 emülasyonda 5. bölümde yardımı açma, kapama, dokunma, rakip sırasında gizleme ve 6. bölümde kaldırma kontrol edildi. İlk denemede geçici bot önizlemesi zaman aşımına uğradı, dokunma sonrası durumu da izleyen tekrarda geçti. Fiziksel iPhone ve yeni oyuncu denemeleri bekliyor.
+
+## 14 Aralık 2026 • İlk beş bölümde kolay rakip
+
+feature/gentle-bot, önbellek v2.19. Kullanıcı isteğiyle sabit zekâ kuralına yalnızca 1–5 için istisna eklendi. engine.js görünür bölüm indeksini rakibe iletir. ai.js bu bölümlerde uzun zincir hesabı yerine tek kareyi değerlendirir ve tam aramayı son 4 kenarda başlatır. Kare kapatma ve altın önceliği sürer. 6–100 için eski algoritma ve son 12 kenar araması korunur. İpucu sistemi tam stratejiyi kullanmaya devam eder.
+
+node opening_test.js 300 ilk altı bölümde eşlenmiş başlangıçlarla üç stratejiyi eski ve yeni bota karşı karşılaştırır. 1–5 için her grupta 1.500 maçta fırsatçı 248 → 414, temkinli 546 → 848, ipucu takipçisi 729 → 932 galibiyet aldı. Ayrı karşılaştırmada 6–100 arası 10.563 kararda eşit rastgelelik ile önceki sürümle aynı seçim gözlendi. Bunlar insan oyuncu ölçümü değildir. Node testleri geçti. Fiziksel iPhone denemesi bekliyor.
+Chromium mobil emülasyonunda çevrimdışı tam maç, dokunma, sürükleme, yeniden başlatma ve 28 ekran kontrolü geçti.

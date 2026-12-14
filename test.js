@@ -316,3 +316,33 @@ for(let level=0;level<100;level++){
   assert.equal(guided(state),false);
 }
 console.log("PASS hints limited to levels 1–5 and player view");
+
+const originalRandom=Math.random;
+try {
+  for(let level=0;level<100;level++){
+    const s=make(level);
+    start(s);
+    const data=view(s);
+    assert.equal(data.level,level);
+    assert.deepEqual(inventory(s,2),{bomb:0,trap:0});
+    assert(!data.boxes.some(b=>"items" in b));
+    const standard={edges:data.edges,boxes:data.boxes};
+    for(const roll of [0,0.3,0.8]){
+      Math.random=()=>roll;
+      if(level>=5)assert.equal(choose(data),choose(standard));
+      else assert(!s.edges[choose(data)].v);
+    }
+    Math.random=originalRandom;
+  }
+  // A shared edge is locally safe for one square, risky for the other.
+  const example=make(0);
+  start(example);
+  apply(example,0,1);
+  apply(example,1,2);
+  const position=view(example);
+  Math.random=()=>0;
+  const simple=choose(position);
+  assert(example.edges[simple].b.includes(0));
+  assert(!example.edges[choose({...position,level:5})].b.includes(0));
+} finally {Math.random=originalRandom}
+console.log("PASS early strategy, full bot inventory and standard strategy boundary");

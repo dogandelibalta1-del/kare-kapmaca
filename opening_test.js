@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const N=+process.argv[2]||100;
 let seed;
 Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-function play(level,careful,old,i){
+function play(level,strategy,old,i){
   seed=20261214+level*100000+i;
   const s=make(level);
   auto(s,1); start(s);
@@ -15,7 +15,7 @@ function play(level,careful,old,i){
       const publicBoard=view(s);
       if(old)delete publicBoard.level;
       id=choose(publicBoard);
-    }else if(!old && level<5){id=suggest(s).id;}else{
+    }else if(strategy==="guided" && level<5){id=suggest(s).id;}else{
       let best=-Infinity;
       s.edges.forEach((e,j)=>{
         if(e.v)return;
@@ -23,7 +23,7 @@ function play(level,careful,old,i){
         for(const k of e.b){
           const box=s.boxes[k],count=box.a.filter(a=>s.edges[a].v).length;
           if(count===3)rating+=box.gold?12:4;
-          if(count===2&&careful)rating-=2;
+          if(count===2&&strategy==="safe")rating-=2;
         }
         if(rating>best){best=rating;id=j}
       });
@@ -32,12 +32,14 @@ function play(level,careful,old,i){
   }
   return +(s.score[1]>s.score[2]);
 }
+console.log("Level N greedy(old/new) safe(old/new) guided(old/new)");
 for(let level=0;level<6;level++){
  let row=[];
- for(const careful of [false,true])for(const old of [true,false]){
+ for(const strategy of ["greedy","safe","guided"])for(const old of [true,false]){
   let wins=0;
-  for(let i=0;i<N;i++)wins+=play(level,careful,old,i);
+  for(let i=0;i<N;i++)wins+=play(level,strategy,old,i);
   row.push(wins);
  }
+ if(level===5)for(let j=0;j<6;j+=2)assert.equal(row[j],row[j+1]);
  console.log(level+1,N,...row)
 }
