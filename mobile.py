@@ -34,6 +34,7 @@ with sync_playwright() as p:
     layout()
     tap('#auto')
     tap('#begin')
+    assert page.locator("#coach,.tipEdge").count()==0
     layout()
     def point(x,y):
         return page.evaluate('([x,y])=>{const p=new DOMPoint(x,y).matrixTransform(document.querySelector("#board").getScreenCTM());return [p.x,p.y]}',[x,y])
@@ -44,6 +45,7 @@ with sync_playwright() as p:
     assert page.locator('#board line').count()==24
     assert page.locator('#bombN').inner_text()=='1/1'
     tap('#begin')
+    assert page.locator("#coach,.tipEdge").count()==0
     page.mouse.move(*point(16,16));page.mouse.down();page.mouse.move(*point(16,58));page.mouse.up()
     page.wait_for_function("document.querySelectorAll('#board line[stroke-width=\"6.4\"]').length===2")
     page.wait_for_timeout(370)
@@ -74,6 +76,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(480)
     page.screenshot(path='/tmp/finalboard.png')
     tap('#begin')
+    assert page.locator("#coach,.tipEdge").count()==0
     layout()
     assert not errors,errors
     print('PASS offline, full match, tap, drag, restart during preview, 28 viewport checks, final unlock')

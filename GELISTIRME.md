@@ -155,3 +155,7 @@ feature/gentle-bot, önbellek v2.19. Kullanıcı isteğiyle sabit zekâ kuralın
 
 node opening_test.js 300 ilk altı bölümde eşlenmiş başlangıçlarla üç stratejiyi eski ve yeni bota karşı karşılaştırır. 1–5 için her grupta 1.500 maçta fırsatçı 248 → 414, temkinli 546 → 848, ipucu takipçisi 729 → 932 galibiyet aldı. Ayrı karşılaştırmada 6–100 arası 10.563 kararda eşit rastgelelik ile önceki sürümle aynı seçim gözlendi. Bunlar insan oyuncu ölçümü değildir. Node testleri geçti. Fiziksel iPhone denemesi bekliyor.
 Chromium mobil emülasyonunda çevrimdışı tam maç, dokunma, sürükleme, yeniden başlatma ve 28 ekran kontrolü geçti.
+
+## 14 Aralık 2026 • Hamle önerileri kaldırıldı
+
+feature/no-hints, önbellek v2.20. Maçlarda sarı çizgi önerisi, yönlendirme metni, ipucu düğmesi ve coach.js kaldırıldı. İlk beş bölümün kolay rakibi, öğretici, boş kenarlar ve rakibin hamle önizlemesi korundu. Node test.js, opening_test.js 20 ve Chromium mobil emülasyonunda mobile.py geçti. İpucunun görünmediği, çevrimdışı tam maç, yeniden başlatma, dokunma, sürükleme ve 28 ekran ölçümü kontrol edildi. Fiziksel iPhone denenmedi.

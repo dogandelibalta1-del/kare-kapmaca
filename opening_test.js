@@ -1,4 +1,3 @@
-import {suggest} from './coach.js';
 import {make,auto,start,view,apply} from './engine.js';
 import {choose} from './ai.js';
 import assert from 'node:assert/strict';
@@ -15,7 +14,7 @@ function play(level,strategy,old,i){
       const publicBoard=view(s);
       if(old)delete publicBoard.level;
       id=choose(publicBoard);
-    }else if(strategy==="guided" && level<5){id=suggest(s).id;}else{
+    }else{
       let best=-Infinity;
       s.edges.forEach((e,j)=>{
         if(e.v)return;
@@ -32,14 +31,14 @@ function play(level,strategy,old,i){
   }
   return +(s.score[1]>s.score[2]);
 }
-console.log("Level N greedy(old/new) safe(old/new) guided(old/new)");
+console.log("Level N greedy(old/new) safe(old/new)");
 for(let level=0;level<6;level++){
  let row=[];
- for(const strategy of ["greedy","safe","guided"])for(const old of [true,false]){
+ for(const strategy of ["greedy","safe"])for(const old of [true,false]){
   let wins=0;
   for(let i=0;i<N;i++)wins+=play(level,strategy,old,i);
   row.push(wins);
  }
- if(level===5)for(let j=0;j<6;j+=2)assert.equal(row[j],row[j+1]);
+ if(level===5)for(let j=0;j<4;j+=2)assert.equal(row[j],row[j+1]);
  console.log(level+1,N,...row)
 }
